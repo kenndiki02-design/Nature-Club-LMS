@@ -7,16 +7,19 @@
 // ── Dark Mode ──────────────────────────────────────────────
 const Theme = (() => {
   const root = document.documentElement;
-  const buttons = document.querySelectorAll('#themeBtn, #themeBtnMobile, #theme-toggle');
 
   function apply(t) {
     root.setAttribute('data-theme', t);
     localStorage.setItem('lms-theme', t);
     document.querySelectorAll('#themeIcon, #theme-toggle i, #themeBtnMobile i')
       .forEach(icon => { icon.className = t === 'dark' ? 'fas fa-sun' : 'fas fa-moon'; });
+    document.querySelectorAll('.theme-btn').forEach(button => {
+      button.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    });
   }
 
   function init() {
+    const buttons = document.querySelectorAll('#themeBtn, #themeBtnMobile, #theme-toggle');
     const saved = localStorage.getItem('lms-theme') ||
       (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     apply(saved);
@@ -43,117 +46,152 @@ const Loader = (() => {
 
 // ── Navbar ─────────────────────────────────────────────────
 const Navbar = (() => {
-  const navLinkSelector = '.nav-links a, .navbar-links a, .navbar-nav a, .nav-auth a, .nav-actions a, .navbar-actions a';
+  const navigationLinks = [
+    ['Home', 'index.html'],
+    ['About', 'about.html'],
+    ['Courses', 'courses.html'],
+    ['Team', 'team.html'],
+    ['Testimonials', 'testimonials.html'],
+    ['Verify Certificate', 'verify-certificate.html'],
+    ['Contact', 'contact.html']
+  ];
 
   function getMenuLinks(nav) {
-    const links = Array.from(nav.querySelectorAll(navLinkSelector));
-    if (nav.matches('header') || nav.querySelector('.nav-user')) {
-      links.push(...Array.from(document.querySelectorAll('.sidebar-menu a[href], .sidebar-nav a[data-panel], .sidebar .nav-links a[data-panel]')));
-    }
+    const links = Array.from(nav.querySelectorAll('.nav-links a'));
+    links.push(...Array.from(document.querySelectorAll(
+      '.sidebar-menu a[href], .sidebar-nav a[href], .sidebar-nav a[data-panel], .sidebar .nav-links a[href], .sidebar .nav-links a[data-panel], .dash-sidebar a[href], .dash-sidebar a[data-panel]'
+    )));
 
     const seen = new Set();
     return links.filter(link => {
       const href = link.getAttribute('href');
       const panel = link.dataset.panel;
       const key = panel ? `panel:${panel}` : href;
-      if ((!href || href === '#') && !panel) return false;
+      if ((!href || href === '#') && !panel && link.id !== 'logout-btn') return false;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
     });
   }
 
-  function createToggle(nav) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'hamburger';
-    button.setAttribute('aria-label', 'Open navigation menu');
-    button.setAttribute('aria-expanded', 'false');
-    button.innerHTML = '<span></span><span></span><span></span>';
-    let container = nav.querySelector('.mobile-menu-trigger');
-    if (!container) {
-      container = document.createElement('div');
-      container.className = 'mobile-menu-trigger';
-      (nav.querySelector(':scope > .container') || nav).appendChild(container);
-    }
-    container.appendChild(button);
-    return button;
+  function createNavbar() {
+    const nav = document.createElement('nav');
+    nav.className = 'navbar site-navbar shared-navbar';
+    nav.setAttribute('aria-label', 'Main navigation');
+
+    const items = navigationLinks.map(([label, href]) => {
+      const active = new URL(href, location.href).pathname === location.pathname;
+      return `<li><a class="nav-link${active ? ' active' : ''}" href="${href}"${active ? ' aria-current="page"' : ''}>${label}</a></li>`;
+    }).join('');
+
+    nav.innerHTML = `
+      <div class="container">
+        <a href="index.html" class="nav-brand">
+          <img src="static/images/pics/logo.png" alt="Karatina University Nature Club">
+          <span class="nav-brand-text"><span class="nav-brand-name">KaruNature LMS</span></span>
+        </a>
+        <ul class="nav-links" aria-label="Site pages">
+          ${items}
+          <li><a class="nav-link" href="login.html">Login</a></li>
+          <li><a class="btn btn-primary btn-sm" href="register.html">Join Us</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">
+            <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="mobile-menu-trigger">
+          <button class="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>`;
+    return nav;
   }
 
   function init() {
-    document.querySelectorAll('nav.navbar, body > header:not(.page-hero)').forEach(nav => {
-      nav.classList.add('site-navbar');
-      if (nav.querySelector('.nav-user')) nav.classList.add('admin-navbar');
-      const links = getMenuLinks(nav);
-      if (!links.length) return;
+    const oldNav = document.querySelector('nav.navbar, body > header:not(.page-hero)');
+    if (!oldNav) return;
 
-      const menu = nav.nextElementSibling?.classList.contains('mobile-menu')
-        ? nav.nextElementSibling
-        : document.createElement('nav');
-      if (!menu.classList.contains('mobile-menu')) {
-        menu.className = 'mobile-menu';
-        menu.id = 'siteMobileMenu';
-        menu.setAttribute('aria-label', 'Mobile navigation');
-        links.forEach(source => {
-          const link = source.cloneNode(true);
-          link.removeAttribute('id');
-          link.classList.add('mobile-link');
-          ['btn', 'btn-primary', 'btn-outline', 'btn-sage', 'btn-sm', 'btn-success', 'btn-ghost', 'btn-solid', 'btn-nav']
-            .forEach(className => link.classList.remove(className));
-          if (source.dataset.panel) {
-            link.href = `#panel-${source.dataset.panel}`;
-            link.dataset.panel = source.dataset.panel;
-          }
-          const currentPage = new URL(source.href, location.href).pathname;
-          if (currentPage === location.pathname) link.setAttribute('aria-current', 'page');
-          menu.appendChild(link);
-        });
-        nav.insertAdjacentElement('afterend', menu);
+    if (location.pathname.toLowerCase().endsWith('/admin-dashboard.html')) {
+      document.body.classList.add('admin-dashboard-page');
+    }
+
+    const previousMobileMenu = oldNav.nextElementSibling;
+    if (previousMobileMenu?.classList.contains('mobile-menu')) previousMobileMenu.remove();
+
+    const nav = createNavbar();
+    oldNav.replaceWith(nav);
+
+    const links = getMenuLinks(nav);
+    const menu = document.createElement('nav');
+    menu.className = 'mobile-menu';
+    menu.id = 'siteMobileMenu';
+    menu.setAttribute('aria-label', 'Mobile navigation');
+    links.forEach(source => {
+      const link = source.cloneNode(true);
+      link.removeAttribute('id');
+      link.classList.add('mobile-link');
+      ['btn', 'btn-primary', 'btn-outline', 'btn-sage', 'btn-sm', 'btn-success', 'btn-ghost', 'btn-solid', 'btn-nav']
+        .forEach(className => link.classList.remove(className));
+      if (source.dataset.panel) {
+        link.href = `#panel-${source.dataset.panel}`;
+        link.dataset.mobilePanel = source.dataset.panel;
+        link.removeAttribute('data-panel');
       }
+      if (source.id === 'logout-btn') {
+        link.href = '#logout';
+        link.dataset.mobileAction = 'logout';
+      }
+      const currentPage = new URL(source.href, location.href).pathname;
+      if (currentPage === location.pathname) link.setAttribute('aria-current', 'page');
+      menu.appendChild(link);
+    });
+    nav.insertAdjacentElement('afterend', menu);
+    nav.classList.toggle('scrolled', window.scrollY > 20);
 
-      const toggle = nav.querySelector('.hamburger, .mobile-toggle') || createToggle(nav);
-      toggle.classList.add('hamburger');
-      toggle.setAttribute('aria-controls', menu.id);
+    const toggle = nav.querySelector('.hamburger');
+    toggle.setAttribute('aria-controls', menu.id);
+
+    const close = () => {
+      toggle.classList.remove('open');
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'Open navigation menu');
-      toggle.setAttribute('aria-expanded', String(menu.classList.contains('open')));
+      document.body.style.overflow = '';
+    };
 
-      const close = () => {
-        toggle.classList.remove('open');
-        menu.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Open navigation menu');
-        document.body.style.overflow = '';
-      };
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      toggle.classList.toggle('open', isOpen);
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
 
-      toggle.addEventListener('click', () => {
-        const isOpen = menu.classList.toggle('open');
-        toggle.classList.toggle('open', isOpen);
-        toggle.setAttribute('aria-expanded', String(isOpen));
-        toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-        document.body.style.overflow = isOpen ? 'hidden' : '';
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', event => {
+        if (link.dataset.mobileAction === 'logout') {
+          event.preventDefault();
+          document.getElementById('logout-btn')?.click();
+        } else if (link.dataset.mobilePanel) {
+          event.preventDefault();
+          document.querySelector(`.sidebar [data-panel="${link.dataset.mobilePanel}"], .dash-sidebar [data-panel="${link.dataset.mobilePanel}"]`)?.click();
+        }
+        close();
       });
+    });
 
-      menu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', event => {
-          if (link.dataset.panel) {
-            event.preventDefault();
-            document.querySelector(`.sidebar [data-panel="${link.dataset.panel}"]`)?.click();
-          }
-          close();
-        });
-      });
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) close();
+    });
 
-      nav.addEventListener('click', event => {
-        if (event.target.closest('a')) close();
-      });
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
 
-      window.addEventListener('scroll', () => {
-        nav.classList.toggle('scrolled', window.scrollY > 20);
-      }, { passive: true });
-
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && menu.classList.contains('open')) close();
-      });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.classList.contains('open')) close();
     });
 
     document.addEventListener('click', event => {
@@ -415,9 +453,9 @@ const Enrollment = (() => {
 
 // ── INIT ───────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  Navbar.init();
   Theme.init();
   Loader.hide();
-  Navbar.init();
   FAQ.init();
   Tabs.init();
   Reveal.init();

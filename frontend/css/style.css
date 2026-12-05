@@ -947,6 +947,39 @@ body > header.site-navbar {
   box-sizing: border-box;
 }
 
+body nav.shared-navbar {
+  background: rgba(255, 255, 255, .9);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border-bottom: 1px solid rgba(27, 67, 50, .08);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] body nav.shared-navbar {
+  background: rgba(14, 26, 18, .92);
+  border-bottom-color: rgba(82, 183, 136, .12);
+}
+
+body nav.shared-navbar.scrolled {
+  box-shadow: var(--shadow);
+}
+
+body nav.shared-navbar .nav-link {
+  color: var(--text);
+}
+
+body nav.shared-navbar .nav-link:hover,
+body nav.shared-navbar .nav-link.active {
+  background: rgba(27, 67, 50, .08);
+  color: var(--forest);
+}
+
+html[data-theme="dark"] body nav.shared-navbar .nav-link:hover,
+html[data-theme="dark"] body nav.shared-navbar .nav-link.active {
+  background: rgba(82, 183, 136, .12);
+  color: var(--mint);
+}
+
 body nav.site-navbar > .container {
   display: flex;
   align-items: center;
@@ -1081,6 +1114,16 @@ body > header.site-navbar a:focus-visible,
 .mobile-menu .mobile-link {
   min-height: 48px;
   border-radius: 10px;
+}
+
+@media (min-width: 769px) and (max-width: 1150px) {
+  body nav.shared-navbar .nav-links {
+    display: none;
+  }
+
+  body nav.shared-navbar .hamburger {
+    display: inline-flex;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -1276,43 +1319,6 @@ body > header.site-navbar a:focus-visible,
 }
 
 @media (max-width: 768px) {
-  body nav.site-navbar.admin-navbar {
-    gap: 8px;
-    padding-right: 12px;
-    padding-left: 12px;
-  }
-
-  body nav.site-navbar.admin-navbar .nav-brand {
-    flex-shrink: 1;
-    max-width: 42vw;
-    overflow: hidden;
-    font-size: .88rem;
-    white-space: nowrap;
-  }
-
-  body nav.site-navbar.admin-navbar .nav-brand img {
-    flex: 0 0 auto;
-    width: 36px;
-    height: 36px;
-  }
-
-  body nav.site-navbar.admin-navbar .nav-user {
-    flex: 0 1 auto;
-    gap: 6px;
-    min-width: 0;
-  }
-
-  body nav.site-navbar.admin-navbar .nav-user span {
-    font-size: .78rem;
-    white-space: nowrap;
-  }
-
-  body nav.site-navbar.admin-navbar .nav-user .avatar {
-    flex: 0 0 32px;
-    width: 32px;
-    height: 32px;
-  }
-
   body .filter-section,
   body .filter-bar,
   body .category-pills,
@@ -1417,31 +1423,31 @@ body > header.site-navbar a:focus-visible,
     max-width: 100%;
   }
 
-  .admin-navbar + .mobile-menu + .dashboard-wrap {
+  body.admin-dashboard-page .dashboard-wrap {
     display: block;
     width: 100%;
     min-width: 0;
     overflow: visible;
   }
 
-  .admin-navbar + .mobile-menu + .dashboard-wrap > .sidebar {
+  body.admin-dashboard-page .dashboard-wrap > .sidebar {
     display: none;
   }
 
-  .admin-navbar + .mobile-menu + .dashboard-wrap > .main-content {
+  body.admin-dashboard-page .dashboard-wrap > .main-content {
     width: 100%;
     min-width: 0;
     padding: 20px 16px;
     overflow-x: hidden;
   }
 
-  .admin-navbar + .mobile-menu + .dashboard-wrap .row-grid,
-  .admin-navbar + .mobile-menu + .dashboard-wrap .report-charts {
+  body.admin-dashboard-page .dashboard-wrap .row-grid,
+  body.admin-dashboard-page .dashboard-wrap .report-charts {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 
-  .admin-navbar + .mobile-menu + .dashboard-wrap .card,
-  .admin-navbar + .mobile-menu + .dashboard-wrap .bar-chart {
+  body.admin-dashboard-page .dashboard-wrap .card,
+  body.admin-dashboard-page .dashboard-wrap .bar-chart {
     min-width: 0;
   }
 
