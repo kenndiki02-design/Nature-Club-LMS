@@ -2,7 +2,7 @@
 
 A complete, pure HTML/CSS/JavaScript frontend for the **Karatina University Nature Club Learning Management System**.
 
-## 📁 Folder Structure
+##  Folder Structure
 
 ```
 frontend/
@@ -26,7 +26,7 @@ frontend/
 └── profile.html            ← User profile settings
 ```
 
-## 🎨 Design System
+##  Design System
 
 | Token | Value |
 |-------|-------|
@@ -41,7 +41,7 @@ frontend/
 **Fonts:** Inter (body) · Playfair Display (headings)  
 **Icons:** Font Awesome 6.5
 
-## 🖼️ Assets
+##  Assets
 
 All images are loaded from: `static/images/pics/`
 
@@ -65,19 +65,19 @@ All images are loaded from: `static/images/pics/`
 | `KAJUNIOUR IN (2).jpg` | Team — Kajunior |
 | `about.jpg` | About page hero image |
 
-## ⚡ Features
+##  Features
 
-- 🌙 **Dark Mode** — persisted in localStorage, auto-detects system preference
-- 📱 **Responsive** — mobile-first, hamburger menu, collapsible sidebar
-- 🎭 **Animations** — scroll-reveal, counter animation, progress bars, particle hero
-- 🔔 **Toast Notifications** — success/error/warning/info
-- 🗂️ **Tabs** — reusable tab component
-- 🗃️ **Modals** — accessible modal overlays
-- 🔍 **Course Filter** — real-time filter by category, difficulty + search
-- ✅ **FAQ Accordion** — smooth open/close
-- 📊 **Dashboard Panels** — sidebar nav switching panels
+-  **Dark Mode** — persisted in localStorage, auto-detects system preference
+-  **Responsive** — mobile-first, hamburger menu, collapsible sidebar
+-  **Animations** — scroll-reveal, counter animation, progress bars, particle hero
+-  **Toast Notifications** — success/error/warning/info
+-  **Tabs** — reusable tab component
+-  **Modals** — accessible modal overlays
+-  **Course Filter** — real-time filter by category, difficulty + search
+-  **FAQ Accordion** — smooth open/close
+-  **Dashboard Panels** — sidebar nav switching panels
 
-## 🔗 Navigation Map
+##  Navigation Map
 
 ```
 index.html
@@ -96,7 +96,7 @@ index.html
   └── admin-dashboard.html
 ```
 
-## 🔧 Backend Integration
+##  Backend Integration
 
 All forms currently show demo toasts. To connect to your backend:
 1. Replace form `action=""` with your API endpoint URLs
@@ -111,4 +111,4 @@ The forms and login screens are frontend demos. Deploying this site does not pro
 
 ---
 
-*Built with ❤️ for Karatina University Nature Club*
+*Built with love for Karatina University Nature Club*

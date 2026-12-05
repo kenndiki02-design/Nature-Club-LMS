@@ -2,9 +2,6 @@
    KARATINA UNIVERSITY NATURE CLUB LMS — MASTER STYLESHEET
    ============================================================ */
 
-/* ── Google Fonts (loaded via HTML) ── */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap');
-
 /* ── CSS Custom Properties ── */
 :root {
   /* Brand greens */
@@ -929,4 +926,540 @@ td { padding: 13px 16px; color: var(--text); vertical-align: middle; }
   .hero-logo, .hero-logo-bg { height: 52px; }
   .hero-logo-bg img { height: 36px; }
   .stat-cards { grid-template-columns: 1fr; }
+}
+
+/* Shared navigation layout across the individual page templates */
+body nav.site-navbar,
+body > header.site-navbar {
+  position: sticky;
+  top: 0;
+  left: auto;
+  right: auto;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 2vw, 28px);
+  width: 100%;
+  min-height: 72px;
+  height: 72px;
+  padding: 0 clamp(16px, 5vw, 64px);
+  box-sizing: border-box;
+}
+
+body nav.site-navbar > .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 2vw, 28px);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body nav.site-navbar .nav-brand,
+body nav.site-navbar .navbar-brand,
+body nav.site-navbar .navbar-logo,
+body nav.site-navbar .nav-logo,
+body > header.site-navbar .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+body nav.site-navbar .nav-brand img,
+body nav.site-navbar .navbar-brand img,
+body nav.site-navbar .navbar-logo img,
+body nav.site-navbar .nav-logo img,
+body > header.site-navbar .logo img {
+  width: auto;
+  max-width: 48px;
+  height: 44px;
+  object-fit: contain;
+}
+
+body nav.site-navbar .nav-links,
+body nav.site-navbar .navbar-links,
+body nav.site-navbar .navbar-nav,
+body nav.site-navbar .nav-auth,
+body nav.site-navbar .nav-actions,
+body nav.site-navbar .navbar-actions,
+body > header.site-navbar .nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 22px);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body nav.site-navbar .nav-links a:not(.btn),
+body nav.site-navbar .navbar-links a:not(.btn),
+body nav.site-navbar .navbar-nav a:not(.btn),
+body nav.site-navbar .nav-auth a:not(.btn),
+body > header.site-navbar .nav-links a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+body nav.site-navbar .nav-actions,
+body nav.site-navbar .navbar-actions,
+body nav.site-navbar .nav-auth {
+  flex-shrink: 0;
+}
+
+body nav.site-navbar .mobile-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body nav.site-navbar .hamburger,
+body > header.site-navbar .hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+body nav.site-navbar .hamburger:hover,
+body > header.site-navbar .hamburger:hover {
+  background: rgba(27, 67, 50, .08);
+}
+
+body nav.site-navbar .hamburger span,
+body > header.site-navbar .hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin: 3px 0;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+body nav.site-navbar .hamburger i,
+body > header.site-navbar .hamburger i {
+  font-size: 1.2rem;
+}
+
+body nav.site-navbar .hamburger:focus-visible,
+body > header.site-navbar .hamburger:focus-visible,
+body nav.site-navbar a:focus-visible,
+body > header.site-navbar a:focus-visible,
+.mobile-menu a:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 2px;
+}
+
+.mobile-menu {
+  top: 72px;
+  padding: 16px clamp(16px, 5vw, 28px) max(24px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-menu .mobile-link {
+  min-height: 48px;
+  border-radius: 10px;
+}
+
+@media (max-width: 1024px) {
+  body nav.site-navbar .nav-links,
+  body nav.site-navbar .navbar-links,
+  body nav.site-navbar .navbar-nav,
+  body nav.site-navbar .nav-auth,
+  body nav.site-navbar .navbar-actions,
+  body > header.site-navbar .nav-links {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  body nav.site-navbar .nav-links,
+  body nav.site-navbar .navbar-links,
+  body nav.site-navbar .navbar-nav,
+  body nav.site-navbar .nav-auth,
+  body nav.site-navbar .navbar-actions,
+  body > header.site-navbar .nav-links {
+    display: none;
+  }
+
+  body nav.site-navbar .nav-actions .btn,
+  body nav.site-navbar .navbar-actions .btn,
+  body nav.site-navbar .nav-auth .btn {
+    display: none;
+  }
+
+  body nav.site-navbar .hamburger,
+  body > header.site-navbar .hamburger {
+    display: inline-flex;
+  }
+
+  body nav.site-navbar .nav-actions,
+  body nav.site-navbar .mobile-menu-trigger {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  body nav.site-navbar .nav-user {
+    margin-left: auto;
+  }
+
+  .mobile-menu.open {
+    display: flex;
+  }
+}
+
+@media (max-width: 380px) {
+  body nav.site-navbar,
+  body > header.site-navbar {
+    gap: 6px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  body nav.site-navbar .nav-brand,
+  body nav.site-navbar .navbar-brand,
+  body nav.site-navbar .navbar-logo,
+  body nav.site-navbar .nav-logo,
+  body > header.site-navbar .logo {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 7px;
+    font-size: .92rem;
+    overflow: hidden;
+  }
+
+  body nav.site-navbar .nav-brand-text {
+    min-width: 0;
+  }
+
+  body nav.site-navbar .nav-brand-name,
+  body nav.site-navbar .nav-brand-sub {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  body nav.site-navbar .nav-actions,
+  body nav.site-navbar .mobile-menu-trigger {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  body nav.site-navbar .theme-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  body nav.site-navbar .hamburger,
+  body > header.site-navbar .hamburger {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  body .hero-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  body .hero-logos {
+    flex-wrap: wrap;
+  }
+
+  body .karu-text {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  body .hero-buttons {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  body .hero-stats {
+    flex-wrap: wrap;
+  }
+
+  body .contact-grid {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body .contact-info-cards,
+  body .contact-card,
+  body .contact-form {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body .contact-card {
+    gap: 12px;
+    padding: 20px;
+  }
+
+  body .contact-card > div {
+    min-width: 0;
+  }
+
+  body .contact-card p {
+    overflow-wrap: anywhere;
+  }
+
+  body .contact-form {
+    padding: 20px;
+  }
+
+  body .features-grid,
+  body .course-grid,
+  body .testimonials-grid,
+  body .grid-auto-3,
+  body .grid-auto-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body .course-card,
+  body .feature-card,
+  body .testi-card {
+    min-width: 0;
+  }
+
+  body .section .container > div[style*="minmax(320px"] {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body > main {
+    width: 100%;
+    min-width: 0;
+  }
+
+  body > main > .hero {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body > main > .hero p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  body .container {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  body nav.site-navbar.admin-navbar {
+    gap: 8px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  body nav.site-navbar.admin-navbar .nav-brand {
+    flex-shrink: 1;
+    max-width: 42vw;
+    overflow: hidden;
+    font-size: .88rem;
+    white-space: nowrap;
+  }
+
+  body nav.site-navbar.admin-navbar .nav-brand img {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+  }
+
+  body nav.site-navbar.admin-navbar .nav-user {
+    flex: 0 1 auto;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  body nav.site-navbar.admin-navbar .nav-user span {
+    font-size: .78rem;
+    white-space: nowrap;
+  }
+
+  body nav.site-navbar.admin-navbar .nav-user .avatar {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  body .filter-section,
+  body .filter-bar,
+  body .category-pills,
+  body .filter-dropdowns {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body .filter-bar,
+  body .category-pills,
+  body .filter-dropdowns {
+    width: 100%;
+  }
+
+  body .filter-dropdowns {
+    flex-wrap: wrap;
+  }
+
+  body .filter-dropdowns select {
+    flex: 1 1 140px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body > .dashboard {
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+
+  body > .dashboard > .sidebar {
+    width: 100%;
+    max-height: 72px;
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  body > .dashboard > .sidebar .sidebar-menu {
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  body > .dashboard > .sidebar .sidebar-menu li:last-child {
+    margin: 0 !important;
+  }
+
+  body > .dashboard > .sidebar .sidebar-menu a {
+    padding: 12px;
+    white-space: nowrap;
+    border-left: 0;
+    border-bottom: 3px solid transparent;
+  }
+
+  body > .dashboard > .sidebar .sidebar-menu a.active {
+    border-bottom-color: var(--primary-main);
+  }
+
+  body > .dashboard > .main-content {
+    width: 100%;
+    min-width: 0;
+    padding: 24px 16px;
+    overflow-x: hidden;
+  }
+
+  body > .dashboard .settings-card {
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  body > .dashboard .tabs-nav {
+    display: flex;
+    width: 100%;
+    padding: 8px;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  body > .dashboard .tabs-nav .tab-btn {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 12px;
+    white-space: nowrap;
+    border-left: 0;
+    border-bottom: 3px solid transparent;
+  }
+
+  body > .dashboard .tabs-nav .tab-btn.active {
+    border-bottom-color: var(--primary-main);
+  }
+
+  body > .dashboard .tabs-content {
+    min-width: 0;
+    padding: 24px 16px;
+  }
+
+  body > .dashboard .tabs-content > *,
+  body > .dashboard .tabs-content .form-group,
+  body > .dashboard .tabs-content .form-control {
+    max-width: 100%;
+  }
+
+  .admin-navbar + .mobile-menu + .dashboard-wrap {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+  }
+
+  .admin-navbar + .mobile-menu + .dashboard-wrap > .sidebar {
+    display: none;
+  }
+
+  .admin-navbar + .mobile-menu + .dashboard-wrap > .main-content {
+    width: 100%;
+    min-width: 0;
+    padding: 20px 16px;
+    overflow-x: hidden;
+  }
+
+  .admin-navbar + .mobile-menu + .dashboard-wrap .row-grid,
+  .admin-navbar + .mobile-menu + .dashboard-wrap .report-charts {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .admin-navbar + .mobile-menu + .dashboard-wrap .card,
+  .admin-navbar + .mobile-menu + .dashboard-wrap .bar-chart {
+    min-width: 0;
+  }
+
+  .footer .reveal {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px !important;
+  }
+
+  .footer .reveal > div {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu,
+  body nav.site-navbar .hamburger span,
+  body > header.site-navbar .hamburger span {
+    scroll-behavior: auto;
+    transition-duration: .01ms;
+  }
 }

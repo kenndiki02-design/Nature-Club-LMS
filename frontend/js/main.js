@@ -7,24 +7,22 @@
 // ── Dark Mode ──────────────────────────────────────────────
 const Theme = (() => {
   const root = document.documentElement;
-  const btn  = document.getElementById('themeBtn');
-  const icon = document.getElementById('themeIcon');
+  const buttons = document.querySelectorAll('#themeBtn, #themeBtnMobile, #theme-toggle');
 
   function apply(t) {
     root.setAttribute('data-theme', t);
     localStorage.setItem('lms-theme', t);
-    if (icon) {
-      icon.className = t === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-    }
+    document.querySelectorAll('#themeIcon, #theme-toggle i, #themeBtnMobile i')
+      .forEach(icon => { icon.className = t === 'dark' ? 'fas fa-sun' : 'fas fa-moon'; });
   }
 
   function init() {
     const saved = localStorage.getItem('lms-theme') ||
       (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     apply(saved);
-    btn?.addEventListener('click', () => {
+    buttons.forEach(btn => btn.addEventListener('click', () => {
       apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    });
+    }));
   }
   return { init };
 })();
@@ -32,41 +30,144 @@ const Theme = (() => {
 // ── Page Loader ────────────────────────────────────────────
 const Loader = (() => {
   function hide() {
-    const el = document.getElementById('pageLoader');
-    if (!el) return;
-    setTimeout(() => el.classList.add('hidden'), 400);
-    setTimeout(() => el.remove(), 1000);
+    document.querySelectorAll('#pageLoader, #page-loader, #loader, .page-loader, .loader-container')
+      .forEach(el => {
+        el.classList.add('hidden');
+        el.style.opacity = '0';
+        el.style.pointerEvents = 'none';
+        setTimeout(() => { el.style.visibility = 'hidden'; }, 650);
+      });
   }
   return { hide };
 })();
 
 // ── Navbar ─────────────────────────────────────────────────
 const Navbar = (() => {
+  const navLinkSelector = '.nav-links a, .navbar-links a, .navbar-nav a, .nav-auth a, .nav-actions a, .navbar-actions a';
+
+  function getMenuLinks(nav) {
+    const links = Array.from(nav.querySelectorAll(navLinkSelector));
+    if (nav.matches('header') || nav.querySelector('.nav-user')) {
+      links.push(...Array.from(document.querySelectorAll('.sidebar-menu a[href], .sidebar-nav a[data-panel], .sidebar .nav-links a[data-panel]')));
+    }
+
+    const seen = new Set();
+    return links.filter(link => {
+      const href = link.getAttribute('href');
+      const panel = link.dataset.panel;
+      const key = panel ? `panel:${panel}` : href;
+      if ((!href || href === '#') && !panel) return false;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
+  function createToggle(nav) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'hamburger';
+    button.setAttribute('aria-label', 'Open navigation menu');
+    button.setAttribute('aria-expanded', 'false');
+    button.innerHTML = '<span></span><span></span><span></span>';
+    let container = nav.querySelector('.mobile-menu-trigger');
+    if (!container) {
+      container = document.createElement('div');
+      container.className = 'mobile-menu-trigger';
+      (nav.querySelector(':scope > .container') || nav).appendChild(container);
+    }
+    container.appendChild(button);
+    return button;
+  }
+
   function init() {
-    const nav  = document.getElementById('mainNav');
-    const ham  = document.getElementById('hamburger');
-    const menu = document.getElementById('mobileMenu');
-    if (!nav) return;
+    document.querySelectorAll('nav.navbar, body > header:not(.page-hero)').forEach(nav => {
+      nav.classList.add('site-navbar');
+      if (nav.querySelector('.nav-user')) nav.classList.add('admin-navbar');
+      const links = getMenuLinks(nav);
+      if (!links.length) return;
 
-    // Scroll shadow
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 20);
-    }, { passive: true });
+      const menu = nav.nextElementSibling?.classList.contains('mobile-menu')
+        ? nav.nextElementSibling
+        : document.createElement('nav');
+      if (!menu.classList.contains('mobile-menu')) {
+        menu.className = 'mobile-menu';
+        menu.id = 'siteMobileMenu';
+        menu.setAttribute('aria-label', 'Mobile navigation');
+        links.forEach(source => {
+          const link = source.cloneNode(true);
+          link.removeAttribute('id');
+          link.classList.add('mobile-link');
+          ['btn', 'btn-primary', 'btn-outline', 'btn-sage', 'btn-sm', 'btn-success', 'btn-ghost', 'btn-solid', 'btn-nav']
+            .forEach(className => link.classList.remove(className));
+          if (source.dataset.panel) {
+            link.href = `#panel-${source.dataset.panel}`;
+            link.dataset.panel = source.dataset.panel;
+          }
+          const currentPage = new URL(source.href, location.href).pathname;
+          if (currentPage === location.pathname) link.setAttribute('aria-current', 'page');
+          menu.appendChild(link);
+        });
+        nav.insertAdjacentElement('afterend', menu);
+      }
 
-    // Mobile menu
-    ham?.addEventListener('click', () => {
-      ham.classList.toggle('open');
-      menu?.classList.toggle('open');
-      document.body.style.overflow = menu?.classList.contains('open') ? 'hidden' : '';
+      const toggle = nav.querySelector('.hamburger, .mobile-toggle') || createToggle(nav);
+      toggle.classList.add('hamburger');
+      toggle.setAttribute('aria-controls', menu.id);
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+      toggle.setAttribute('aria-expanded', String(menu.classList.contains('open')));
+
+      const close = () => {
+        toggle.classList.remove('open');
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation menu');
+        document.body.style.overflow = '';
+      };
+
+      toggle.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('open');
+        toggle.classList.toggle('open', isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+
+      menu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', event => {
+          if (link.dataset.panel) {
+            event.preventDefault();
+            document.querySelector(`.sidebar [data-panel="${link.dataset.panel}"]`)?.click();
+          }
+          close();
+        });
+      });
+
+      nav.addEventListener('click', event => {
+        if (event.target.closest('a')) close();
+      });
+
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 20);
+      }, { passive: true });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.classList.contains('open')) close();
+      });
     });
 
-    // Close mobile menu on link click
-    menu?.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        ham?.classList.remove('open');
+    document.addEventListener('click', event => {
+      if (event.target.closest('.site-navbar, .mobile-menu')) return;
+      const openMenus = document.querySelectorAll('.mobile-menu.open');
+      if (!openMenus.length) return;
+      openMenus.forEach(menu => {
         menu.classList.remove('open');
-        document.body.style.overflow = '';
+        const toggle = document.querySelector(`[aria-controls="${menu.id}"]`);
+        toggle?.classList.remove('open');
+        toggle?.setAttribute('aria-expanded', 'false');
+        toggle?.setAttribute('aria-label', 'Open navigation menu');
       });
+      document.body.style.overflow = '';
     });
   }
   return { init };
@@ -315,6 +416,7 @@ const Enrollment = (() => {
 // ── INIT ───────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   Theme.init();
+  Loader.hide();
   Navbar.init();
   FAQ.init();
   Tabs.init();
@@ -328,8 +430,6 @@ document.addEventListener('DOMContentLoaded', () => {
   Enrollment.init();
   initSmoothScroll();
 });
-
-window.addEventListener('load', () => Loader.hide());
 
 // Expose globals for inline usage
 window.LMS = { Toast, Modal, Theme };
