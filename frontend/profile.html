@@ -259,7 +259,7 @@
             <img src="static/images/pics/logo.png" alt="Nature Club Logo" onerror="this.src='https://via.placeholder.com/150x40?text=Nature+Club'">
         </a>
         <div class="user-nav">
-            <span>Hi, John Kamau</span>
+            <span>Hi, <span data-session-name>Nature Club member</span></span>
             <img loading="lazy" decoding="async" src="https://i.pravatar.cc/150?img=11" alt="User" id="nav-avatar">
         </div>
     </header>
@@ -268,11 +268,11 @@
         <!-- Sidebar -->
         <aside class="sidebar">
             <ul class="sidebar-menu">
-                <li><a href="student-dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="student-dashboard.html" data-dashboard-link><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
                 <li><a href="courses.html"><i class="fa-solid fa-book"></i> My Courses</a></li>
                 <li><a href="verify-certificate.html"><i class="fa-solid fa-certificate"></i> Certificates</a></li>
                 <li><a href="profile.html" class="active"><i class="fa-solid fa-user-gear"></i> Settings</a></li>
-                <li style="margin-top: 2rem;"><a href="index.html" style="color: var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+                <li style="margin-top: 2rem;"><a href="index.html" data-auth-logout style="color: var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
             </ul>
         </aside>
 
@@ -308,27 +308,27 @@
                                 </div>
                             </div>
                             <div class="pic-info">
-                                <h3>John Kamau</h3>
-                                <p>Student</p>
+                                <h3 data-session-name>Nature Club member</h3>
+                                <p data-session-role>Member</p>
                             </div>
                         </div>
 
-                        <form id="form-personal" onsubmit="event.preventDefault(); showToast('Profile updated successfully!');">
+                        <form id="form-personal">
                             <div class="form-group">
-                                <label class="form-label">Full Name</label>
-                                <input type="text" class="form-control" value="John Kamau" required>
+                                <label class="form-label" for="profile-name">Full Name</label>
+                                <input type="text" id="profile-name" class="form-control" value="Nature Club member" data-session-name-input required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Email Address</label>
-                                <input type="email" class="form-control" value="john.kamau@student.karu.ac.ke" required>
+                                <label class="form-label" for="profile-email">Email Address</label>
+                                <input type="email" id="profile-email" class="form-control" value="" data-session-email required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Phone Number</label>
-                                <input type="tel" class="form-control" value="+254 712 345 678">
+                                <label class="form-label" for="profile-phone">Phone Number</label>
+                                <input type="tel" id="profile-phone" class="form-control" value="">
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Bio</label>
-                                <textarea class="form-control" rows="4">Passionate about environmental conservation and graphic design. Nature Club member since 2023.</textarea>
+                                <label class="form-label" for="profile-bio">Bio</label>
+                                <textarea id="profile-bio" class="form-control" rows="4" placeholder="Share a little about your learning interests."></textarea>
                             </div>
                             <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Save Changes</button>
                         </form>
@@ -337,15 +337,15 @@
                     <!-- Tab 2: Security -->
                     <div class="tab-pane" id="security">
                         <h2 class="section-title">Change Password</h2>
-                        <form id="form-security" onsubmit="event.preventDefault(); showToast('Password updated successfully!'); this.reset();">
+                        <form id="form-security">
                             <div class="form-group">
                                 <label class="form-label">Current Password</label>
-                                <input type="password" class="form-control pwd-input" required>
+                                <input type="password" id="current-password" class="form-control pwd-input" autocomplete="current-password" required>
                                 <i class="fa-regular fa-eye password-toggle"></i>
                             </div>
                             <div class="form-group">
                                 <label class="form-label">New Password</label>
-                                <input type="password" class="form-control pwd-input" required minlength="8">
+                                <input type="password" id="new-password" class="form-control pwd-input" autocomplete="new-password" required minlength="8">
                                 <i class="fa-regular fa-eye password-toggle"></i>
                                 <div style="height: 4px; background: #eee; border-radius: 2px; margin-top: 8px; overflow: hidden;">
                                     <div style="height: 100%; width: 60%; background: var(--warning); border-radius: 2px;"></div>
@@ -354,7 +354,7 @@
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Confirm New Password</label>
-                                <input type="password" class="form-control pwd-input" required>
+                                <input type="password" id="confirm-password" class="form-control pwd-input" autocomplete="new-password" required minlength="8">
                                 <i class="fa-regular fa-eye password-toggle"></i>
                             </div>
                             <button type="submit" class="btn btn-primary"><i class="fa-solid fa-lock"></i> Update Password</button>
@@ -371,7 +371,7 @@
                                 <p>Receive general system notifications via email</p>
                             </div>
                             <label class="switch">
-                                <input type="checkbox" checked onchange="showToast('Preference updated')">
+                                <input type="checkbox" checked data-notification-pref="email">
                                 <span class="slider"></span>
                             </label>
                         </div>
@@ -381,7 +381,7 @@
                                 <p>Get notified when a course material is updated</p>
                             </div>
                             <label class="switch">
-                                <input type="checkbox" checked onchange="showToast('Preference updated')">
+                                <input type="checkbox" checked data-notification-pref="course-updates">
                                 <span class="slider"></span>
                             </label>
                         </div>
@@ -391,7 +391,7 @@
                                 <p>Receive reminders for upcoming assignment deadlines</p>
                             </div>
                             <label class="switch">
-                                <input type="checkbox" checked onchange="showToast('Preference updated')">
+                                <input type="checkbox" checked data-notification-pref="assignment-reminders">
                                 <span class="slider"></span>
                             </label>
                         </div>
@@ -401,7 +401,7 @@
                                 <p>Know immediately when a certificate is issued to you</p>
                             </div>
                             <label class="switch">
-                                <input type="checkbox" checked onchange="showToast('Preference updated')">
+                                <input type="checkbox" checked data-notification-pref="certificate-alerts">
                                 <span class="slider"></span>
                             </label>
                         </div>
@@ -411,7 +411,7 @@
                                 <p>Receive the monthly Nature Club newsletter</p>
                             </div>
                             <label class="switch">
-                                <input type="checkbox" onchange="showToast('Preference updated')">
+                                <input type="checkbox" data-notification-pref="newsletter">
                                 <span class="slider"></span>
                             </label>
                         </div>
@@ -424,7 +424,7 @@
                         <div class="danger-card warning">
                             <div class="danger-info">
                                 <h4>Suspend Account</h4>
-                                <p>Temporarily disable your account. You can reactivate it by logging in.</p>
+                                <p>Account suspension is not available in this browser demo. Contact the Nature Club for account assistance.</p>
                             </div>
                             <button class="btn btn-warning" onclick="openModal('suspend')">Suspend</button>
                         </div>
@@ -432,7 +432,7 @@
                         <div class="danger-card">
                             <div class="danger-info">
                                 <h4>Delete Account</h4>
-                                <p>Permanently remove your account and all associated data. This action cannot be undone.</p>
+                                <p>Account deletion is not available in this browser demo. Contact the Nature Club for account assistance.</p>
                             </div>
                             <button class="btn btn-danger" onclick="openModal('delete')">Delete Account</button>
                         </div>
@@ -447,7 +447,7 @@
     <div class="modal-backdrop" id="actionModal">
         <div class="modal">
             <h3 id="modalTitle">Confirm Action</h3>
-            <p id="modalText">Are you sure you want to proceed?</p>
+            <p id="modalText">Account management is not available in this browser demo. Contact the Nature Club for assistance.</p>
             <div class="modal-actions">
                 <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
                 <button class="btn btn-danger" id="modalConfirmBtn" onclick="confirmAction()">Proceed</button>
@@ -459,6 +459,8 @@
 
     <!-- External JS -->
     <script src="js/main.js"></script>
+    <script src="js/demo-credentials.js"></script>
+    <script src="js/auth.js"></script>
     <script>
         // Loader
         window.addEventListener('load', () => {
@@ -509,13 +511,16 @@
             });
         });
 
-        // Toast functionality
-        function showToast(message) {
+        function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            toast.className = 'toast';
-            toast.innerHTML = `<i class="fa-solid fa-check-circle"></i> <span>${message}</span>`;
-            
+            toast.className = `toast ${type}`;
+            const icon = document.createElement('i');
+            icon.className = `fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}`;
+            icon.setAttribute('aria-hidden', 'true');
+            const text = document.createElement('span');
+            text.textContent = message;
+            toast.append(icon, text);
             container.appendChild(toast);
             setTimeout(() => toast.classList.add('show'), 10);
             setTimeout(() => {
@@ -524,26 +529,98 @@
             }, 3000);
         }
 
+        const currentProfile = window.NatureClubAuth.getCurrentProfile();
+        if (currentProfile) {
+            document.getElementById('profile-phone').value = currentProfile.phone;
+            document.getElementById('profile-bio').value = currentProfile.bio;
+        }
+
+        document.getElementById('form-personal').addEventListener('submit', event => {
+            event.preventDefault();
+            const result = window.NatureClubAuth.updateProfile(
+                document.getElementById('profile-name').value,
+                document.getElementById('profile-email').value,
+                document.getElementById('profile-phone').value,
+                document.getElementById('profile-bio').value
+            );
+            if (!result.ok) {
+                showToast(result.message, 'error');
+                return;
+            }
+            document.querySelectorAll('[data-session-name]').forEach(element => {
+                element.textContent = result.session.name;
+            });
+            showToast('Profile changes saved in this browser.');
+        });
+
+        document.getElementById('form-security').addEventListener('submit', event => {
+            event.preventDefault();
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            if (newPassword !== document.getElementById('confirm-password').value) {
+                showToast('The new passwords do not match.', 'error');
+                return;
+            }
+            const result = window.NatureClubAuth.updatePassword(currentPassword, newPassword);
+            if (!result.ok) {
+                showToast(result.message, 'error');
+                return;
+            }
+            event.currentTarget.reset();
+            showToast('Password updated for this browser demo account.');
+        });
+
+        if (currentProfile) {
+            const preferencesKey = `nature-club-notifications:${currentProfile.email}`;
+            const preferenceControls = Array.from(document.querySelectorAll('[data-notification-pref]'));
+            try {
+                const preferences = JSON.parse(localStorage.getItem(preferencesKey) || 'null');
+                if (preferences) {
+                    preferenceControls.forEach(control => {
+                        if (typeof preferences[control.dataset.notificationPref] === 'boolean') {
+                            control.checked = preferences[control.dataset.notificationPref];
+                        }
+                    });
+                }
+            } catch (error) {
+                console.error('Unable to load notification preferences.', error);
+                showToast('Saved notification preferences could not be loaded.', 'error');
+            }
+            preferenceControls.forEach(control => {
+                control.addEventListener('change', () => {
+                    const preferences = Object.fromEntries(preferenceControls.map(item => [
+                        item.dataset.notificationPref,
+                        item.checked
+                    ]));
+                    try {
+                        localStorage.setItem(preferencesKey, JSON.stringify(preferences));
+                        showToast('Notification preference saved in this browser.');
+                    } catch (error) {
+                        console.error('Unable to save notification preferences.', error);
+                        showToast('Notification preference could not be saved.', 'error');
+                    }
+                });
+            });
+        }
+
         // Modal functionality
         const modal = document.getElementById('actionModal');
-        let currentAction = '';
 
         function openModal(action) {
-            currentAction = action;
             const title = document.getElementById('modalTitle');
             const text = document.getElementById('modalText');
             const btn = document.getElementById('modalConfirmBtn');
             
             if(action === 'suspend') {
                 title.innerText = 'Suspend Account';
-                text.innerText = 'Are you sure you want to suspend your account? You will be logged out immediately.';
-                btn.className = 'btn btn-warning';
-                btn.innerText = 'Suspend';
+                text.innerText = 'Account suspension must be handled by Nature Club support. Continue to the contact page for assistance.';
+                btn.className = 'btn btn-primary';
+                btn.innerText = 'Contact Support';
             } else {
                 title.innerText = 'Delete Account';
-                text.innerText = 'This will permanently delete your account, course progress, and certificates. This cannot be undone.';
-                btn.className = 'btn btn-danger';
-                btn.innerText = 'Delete Permanently';
+                text.innerText = 'Account deletion must be handled by Nature Club support. Continue to the contact page to request account removal.';
+                btn.className = 'btn btn-primary';
+                btn.innerText = 'Contact Support';
             }
             
             modal.style.display = 'flex';
@@ -555,10 +632,7 @@
 
         function confirmAction() {
             closeModal();
-            showToast(currentAction === 'suspend' ? 'Account suspended. Logging out...' : 'Account scheduled for deletion.');
-            setTimeout(() => {
-                window.location.href = 'index.html';
-            }, 2000);
+            window.location.href = 'contact.html';
         }
 
         // Close modal on outside click

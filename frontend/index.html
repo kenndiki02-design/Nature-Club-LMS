@@ -465,7 +465,7 @@
             <li><a href="about.html">About</a></li>
             <li><a href="courses.html">Courses</a></li>
             <li class="dropdown">
-                <a href="#">Pages <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem; margin-left: 5px;"></i></a>
+                <a href="team.html">Pages <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem; margin-left: 5px;"></i></a>
                 <ul class="dropdown-menu">
                     <li><a href="team.html">Team</a></li>
                     <li><a href="verify-certificate.html">Verify Certificate</a></li>
@@ -494,8 +494,8 @@
             <div class="hero-logos">
                 <img src="static/images/pics/logo.png" alt="Nature Club Logo">
                 <div class="karu-text">
-                    <h2>KARATINA UNIVERSITY</h2>
-                    <p>Karatina University Nature Club</p>
+                    <h2>NATURE CLUB</h2>
+                    <p>Karatina University</p>
                 </div>
             </div>
             <div class="hero-badge">
@@ -599,6 +599,7 @@
                             </div>
                             <div><i class="fa-regular fa-clock"></i> 4 Weeks</div>
                         </div>
+                        <a href="course-detail.html?course=videography-basics" class="btn btn-outline">View Course</a>
                     </div>
                 </div>
 
@@ -618,6 +619,7 @@
                             </div>
                             <div><i class="fa-regular fa-clock"></i> 3 Weeks</div>
                         </div>
+                        <a href="course-detail.html?course=photography-masterclass" class="btn btn-outline">View Course</a>
                     </div>
                 </div>
 
@@ -637,6 +639,7 @@
                             </div>
                             <div><i class="fa-regular fa-clock"></i> 6 Weeks</div>
                         </div>
+                        <a href="course-detail.html?course=graphic-design-pro" class="btn btn-outline">View Course</a>
                     </div>
                 </div>
 
@@ -656,6 +659,7 @@
                             </div>
                             <div><i class="fa-regular fa-clock"></i> 5 Weeks</div>
                         </div>
+                        <a href="course-detail.html?course=web-design-essentials" class="btn btn-outline">View Course</a>
                     </div>
                 </div>
 
@@ -675,6 +679,7 @@
                             </div>
                             <div><i class="fa-regular fa-clock"></i> 8 Weeks</div>
                         </div>
+                        <a href="course-detail.html?course=web-development-bootcamp" class="btn btn-outline">View Course</a>
                     </div>
                 </div>
 
@@ -694,6 +699,7 @@
                             </div>
                             <div><i class="fa-regular fa-clock"></i> 4 Weeks</div>
                         </div>
+                        <a href="course-detail.html?course=online-marketing" class="btn btn-outline">View Course</a>
                     </div>
                 </div>
             </div>
@@ -789,7 +795,7 @@
     </section>
 
     <!-- FAQ Section -->
-    <section class="section-padding faq-section">
+    <section class="section-padding faq-section" id="faq">
         <div class="container">
             <div class="text-center">
                 <span class="eyebrow">Got Questions?</span>
@@ -812,25 +818,25 @@
                 <div class="faq-item">
                     <button class="faq-trigger">How do I earn a certificate? <i class="fa-solid fa-chevron-down"></i></button>
                     <div class="faq-answer">
-                        <p>Upon completing all modules and passing the required assignments or quizzes in a course, a verifiable digital certificate is automatically generated in your dashboard.</p>
+                        <p>This browser demo shows sample certificate information. Real course completion and certificate issuing require a connected learning service.</p>
                     </div>
                 </div>
                 <div class="faq-item">
                     <button class="faq-trigger">How can I become an instructor? <i class="fa-solid fa-chevron-down"></i></button>
                     <div class="faq-answer">
-                        <p>If you are an expert in your field and wish to volunteer, you can reach out to us via the Contact page. Our admin team will review your profile and set up an instructor account for you.</p>
+                        <p>You can register as an instructor in this demo to explore the instructor dashboard. Real instructor approval must be arranged with the Nature Club.</p>
                     </div>
                 </div>
                 <div class="faq-item">
                     <button class="faq-trigger">How do live classes work? <i class="fa-solid fa-chevron-down"></i></button>
                     <div class="faq-answer">
-                        <p>Instructors schedule live sessions which will appear on your student dashboard calendar. You can join the virtual meeting directly via the provided link at the specified time.</p>
+                        <p>Session details on this site are examples. Contact the Nature Club for a confirmed schedule and meeting link.</p>
                     </div>
                 </div>
                 <div class="faq-item">
                     <button class="faq-trigger">Can I download the study materials? <i class="fa-solid fa-chevron-down"></i></button>
                     <div class="faq-answer">
-                        <p>Yes, most courses include supplementary resources such as PDFs, presentations, and code snippets that are fully downloadable for offline study.</p>
+                        <p>The course demo can generate text study files from its topic notes. It does not host PDF files, presentations, or code downloads.</p>
                     </div>
                 </div>
             </div>
@@ -871,7 +877,8 @@
                 </div>
                 
                 <div class="contact-form">
-                    <form id="contactForm" onsubmit="event.preventDefault(); showToast('Message sent successfully! We will get back to you soon.'); this.reset();">
+                    <p class="text-muted">This browser demo cannot send messages. Email <a href="mailto:info@karunature.co.ke">info@karunature.co.ke</a> to contact the Nature Club.</p>
+                    <form id="contactForm">
                         <div class="form-group">
                             <input type="text" class="form-control" placeholder="Your Name" required>
                         </div>
@@ -902,10 +909,10 @@
                     </a>
                     <p>Conserving Nature, Inspiring Excellence. A premium e-learning platform by the Karatina University Nature Club dedicated to skill development and environmental awareness.</p>
                     <div class="social-links">
-                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="contact.html" aria-label="Contact us for our social media links"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="contact.html" aria-label="Contact us for our social media links"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="contact.html" aria-label="Contact us for our social media links"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="contact.html" aria-label="Contact us for our social media links"><i class="fa-brands fa-linkedin-in"></i></a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -1013,7 +1020,12 @@
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
             toast.className = 'toast';
-            toast.innerHTML = `<i class="fa-solid fa-circle-check" style="color: var(--secondary);"></i> ${message}`;
+            const icon = document.createElement('i');
+            icon.className = 'fa-solid fa-circle-info';
+            icon.style.color = 'var(--secondary)';
+            const text = document.createElement('span');
+            text.textContent = message;
+            toast.append(icon, text);
             container.appendChild(toast);
             
             setTimeout(() => {
@@ -1023,6 +1035,11 @@
                 setTimeout(() => { toast.remove(); }, 300);
             }, 3000);
         }
+
+        document.getElementById('contactForm').addEventListener('submit', event => {
+            event.preventDefault();
+            showToast('This demo cannot send the message. Please use the email address shown above.');
+        });
     </script>
     <script src="js/main.js"></script>
 </body>

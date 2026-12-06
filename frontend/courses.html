@@ -567,7 +567,7 @@
                         <span><i class="fas fa-user-tie"></i> Kennedy Mwangi</span>
                         <span><i class="far fa-clock"></i> 8 hours</span>
                     </div>
-                    <a href="course-detail.html" class="btn btn-outline">View Course</a>
+                    <a href="course-detail.html?course=videography-basics" class="btn btn-outline">View Course</a>
                 </div>
             </div>
 
@@ -590,7 +590,7 @@
                         <span><i class="fas fa-user-tie"></i> Kings Mwangi</span>
                         <span><i class="far fa-clock"></i> 6 hours</span>
                     </div>
-                    <a href="course-detail.html" class="btn btn-outline">View Course</a>
+                    <a href="course-detail.html?course=photography-masterclass" class="btn btn-outline">View Course</a>
                 </div>
             </div>
 
@@ -613,7 +613,7 @@
                         <span><i class="fas fa-user-tie"></i> Star Wanjiru</span>
                         <span><i class="far fa-clock"></i> 10 hours</span>
                     </div>
-                    <a href="course-detail.html" class="btn btn-outline">View Course</a>
+                    <a href="course-detail.html?course=graphic-design-pro" class="btn btn-outline">View Course</a>
                 </div>
             </div>
 
@@ -636,7 +636,7 @@
                         <span><i class="fas fa-user-tie"></i> Kajunior</span>
                         <span><i class="far fa-clock"></i> 7 hours</span>
                     </div>
-                    <a href="course-detail.html" class="btn btn-outline">View Course</a>
+                    <a href="course-detail.html?course=web-design-essentials" class="btn btn-outline">View Course</a>
                 </div>
             </div>
 
@@ -659,7 +659,7 @@
                         <span><i class="fas fa-user-tie"></i> Ken Mwangi</span>
                         <span><i class="far fa-clock"></i> 12 hours</span>
                     </div>
-                    <a href="course-detail.html" class="btn btn-outline">View Course</a>
+                    <a href="course-detail.html?course=web-development-bootcamp" class="btn btn-outline">View Course</a>
                 </div>
             </div>
 
@@ -682,7 +682,7 @@
                         <span><i class="fas fa-user-tie"></i> Kennedy Mwangi</span>
                         <span><i class="far fa-clock"></i> 5 hours</span>
                     </div>
-                    <a href="course-detail.html" class="btn btn-outline">View Course</a>
+                    <a href="course-detail.html?course=online-marketing" class="btn btn-outline">View Course</a>
                 </div>
             </div>
 
@@ -705,7 +705,7 @@
                         <span><i class="fas fa-user-tie"></i> Kings Mwangi</span>
                         <span><i class="far fa-clock"></i> 14 hours</span>
                     </div>
-                    <a href="course-detail.html" class="btn btn-outline">View Course</a>
+                    <a href="course-detail.html?course=advanced-videography" class="btn btn-outline">View Course</a>
                 </div>
             </div>
 
@@ -738,19 +738,19 @@
             <div class="footer-links">
                 <h3>Categories</h3>
                 <ul>
-                    <li><a href="#">Web Development</a></li>
-                    <li><a href="#">Graphic Design</a></li>
-                    <li><a href="#">Photography</a></li>
-                    <li><a href="#">Marketing</a></li>
+                    <li><a href="courses.html?category=web-development">Web Development</a></li>
+                    <li><a href="courses.html?category=graphic-design">Graphic Design</a></li>
+                    <li><a href="courses.html?category=photography">Photography</a></li>
+                    <li><a href="courses.html?category=marketing">Marketing</a></li>
                 </ul>
             </div>
             <div class="footer-links">
                 <h3>Connect With Us</h3>
                 <div style="display: flex; gap: 1rem; margin-top: 1rem;">
-                    <a href="#"><i class="fab fa-facebook fa-lg"></i></a>
-                    <a href="#"><i class="fab fa-twitter fa-lg"></i></a>
-                    <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
-                    <a href="#"><i class="fab fa-linkedin fa-lg"></i></a>
+                    <a href="contact.html" aria-label="Contact us for our social media links"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="contact.html" aria-label="Contact us for our social media links"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="contact.html" aria-label="Contact us for our social media links"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a href="contact.html" aria-label="Contact us for our social media links"><i class="fab fa-linkedin fa-lg"></i></a>
                 </div>
             </div>
         </div>
@@ -856,6 +856,17 @@
                 });
 
                 cardsArray.forEach(card => courseGrid.insertBefore(card, noResults));
+            }
+
+            const requestedCategory = new URLSearchParams(location.search).get('category');
+            const requestedPill = Array.from(categoryPills).find(pill =>
+                pill.dataset.category === requestedCategory
+            );
+            if (requestedPill) {
+                categoryPills.forEach(pill => pill.classList.remove('active'));
+                requestedPill.classList.add('active');
+                currentCategory = requestedCategory;
+                filterCourses();
             }
         });
     </script>

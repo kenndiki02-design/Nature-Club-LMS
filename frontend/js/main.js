@@ -10,7 +10,11 @@ const Theme = (() => {
 
   function apply(t) {
     root.setAttribute('data-theme', t);
-    localStorage.setItem('lms-theme', t);
+    try {
+      localStorage.setItem('lms-theme', t);
+    } catch (error) {
+      console.error('Unable to save the theme preference in this browser.', error);
+    }
     document.querySelectorAll('#themeIcon, #theme-toggle i, #themeBtnMobile i')
       .forEach(icon => { icon.className = t === 'dark' ? 'fas fa-sun' : 'fas fa-moon'; });
     document.querySelectorAll('.theme-btn').forEach(button => {
@@ -20,8 +24,15 @@ const Theme = (() => {
 
   function init() {
     const buttons = document.querySelectorAll('#themeBtn, #themeBtnMobile, #theme-toggle');
-    const saved = localStorage.getItem('lms-theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    let saved;
+    try {
+      saved = localStorage.getItem('lms-theme');
+    } catch (error) {
+      console.error('Unable to read the saved theme preference.', error);
+    }
+    if (saved !== 'dark' && saved !== 'light') {
+      saved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
     apply(saved);
     buttons.forEach(btn => btn.addEventListener('click', () => {
       apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
@@ -276,11 +287,30 @@ const Toast = (() => {
     })();
     const t = document.createElement('div');
     t.className = `toast ${type}`;
-    t.innerHTML = `<i class="fas ${icons[type] || icons.info}" style="color:${type==='success'?'#059669':type==='error'?'#dc3545':type==='warning'?'#f59e0b':'#3b82f6'};flex-shrink:0;"></i><span>${msg}</span>`;
+    const icon = document.createElement('i');
+    icon.className = `fas ${icons[type] || icons.info}`;
+    icon.style.color = type === 'success' ? '#059669' : type === 'error' ? '#dc3545' : type === 'warning' ? '#f59e0b' : '#3b82f6';
+    icon.style.flexShrink = '0';
+    const text = document.createElement('span');
+    text.textContent = msg;
+    t.append(icon, text);
     container.appendChild(t);
     setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(60px)'; t.style.transition = 'all .4s'; setTimeout(() => t.remove(), 400); }, 4000);
   }
   return { show };
+})();
+
+// ── Demo action feedback ──────────────────────────────────
+const DemoActionFeedback = (() => {
+  function init() {
+    document.addEventListener('click', event => {
+      const button = event.target.closest('button[data-demo-message]');
+      if (button && !button.disabled) {
+        Toast.show(button.dataset.demoMessage, button.dataset.demoType || 'info');
+      }
+    });
+  }
+  return { init };
 })();
 
 // ── Modal ──────────────────────────────────────────────────
@@ -406,7 +436,9 @@ const StarRating = (() => {
 function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href'));
+      const targetId = a.getAttribute('href').slice(1);
+      if (!targetId) return;
+      const target = document.getElementById(targetId);
       if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     });
   });
@@ -440,10 +472,10 @@ const Enrollment = (() => {
         btn.disabled = true;
         btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enrolling...';
         setTimeout(() => {
-          btn.innerHTML = '<i class="fas fa-check"></i> Enrolled!';
+          btn.innerHTML = '<i class="fas fa-check"></i> Enrolled in demo';
           btn.classList.add('btn-success');
           btn.classList.remove('btn-primary');
-          Toast.show('Successfully enrolled in course!', 'success');
+          Toast.show('Enrollment is simulated in this browser demo; no account or course record was updated.', 'info');
         }, 1200);
       });
     });
@@ -466,6 +498,7 @@ document.addEventListener('DOMContentLoaded', () => {
   StarRating.init();
   SidebarNav.init();
   Enrollment.init();
+  DemoActionFeedback.init();
   initSmoothScroll();
 });
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Course Detail - Graphic Design Pro | Nature Club</title>
+    <title>Course Details | Nature Club</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,6 +125,12 @@
             font-size: 1.1rem;
             color: var(--primary-dark);
         }
+        .sidebar-course-description {
+            margin: -2px 0 12px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
         .progress-container {
             margin-top: 10px;
         }
@@ -233,20 +239,66 @@
         
         .video-container {
             width: 100%;
-            position: relative;
-            padding-bottom: 56.25%; /* 16:9 */
-            background: #000;
+            min-height: 210px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            background: #1b4332;
+            color: #ffffff;
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
+        .video-resource-card {
+            max-width: 620px;
+            text-align: center;
+        }
+        .video-resource-card > i {
+            color: #ff6b6b;
+            font-size: 2rem;
+        }
+        .video-resource-card h2 {
+            margin: 10px 0;
+            color: #ffffff;
+            font-size: 1.25rem;
+        }
+        .video-resource-card p {
+            margin: 0 0 16px;
+            color: #e4f0e8;
+            line-height: 1.6;
+        }
+        .video-resource-card a {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 6px;
+            background: #ffffff;
+            color: #1b4332;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .course-summary {
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--white);
+        }
+        .course-summary p {
+            margin: 0;
+            line-height: 1.65;
+        }
+        .course-summary .course-meta {
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .course-summary h2 {
+            margin: 0 0 8px;
+            color: var(--primary-dark);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
         }
 
         .lesson-header-main {
@@ -612,12 +664,13 @@
     </nav>
 
     <!-- Wrap -->
-    <div class="course-detail-wrap">
+    <div class="course-detail-wrap" id="course-detail-wrap">
         
         <!-- Sidebar -->
         <aside class="lesson-sidebar">
             <div class="lesson-sidebar-header">
-                <h3>Graphic Design Pro</h3>
+                <h3 id="sidebar-course-title">Course</h3>
+                <p class="sidebar-course-description" id="sidebar-course-description"></p>
                 <div class="progress-container">
                     <div class="progress-text">
                         <span>Course Progress</span>
@@ -629,50 +682,7 @@
                 </div>
             </div>
 
-            <ul class="lesson-list" id="lesson-list">
-                <li class="lesson-item" data-title="Introduction to Graphic Design">
-                    <div class="lesson-num done"><span>1</span></div>
-                    <div>
-                        <div class="lesson-title-text">Introduction to Graphic Design</div>
-                        <span class="lesson-duration">15:20</span>
-                    </div>
-                </li>
-                <li class="lesson-item" data-title="Color Theory & Psychology">
-                    <div class="lesson-num done"><span>2</span></div>
-                    <div>
-                        <div class="lesson-title-text">Color Theory & Psychology</div>
-                        <span class="lesson-duration">22:45</span>
-                    </div>
-                </li>
-                <li class="lesson-item active" data-title="Typography Fundamentals">
-                    <div class="lesson-num"><span>3</span></div>
-                    <div>
-                        <div class="lesson-title-text">Typography Fundamentals</div>
-                        <span class="lesson-duration">18:10</span>
-                    </div>
-                </li>
-                <li class="lesson-item" data-title="Layout & Composition Principles">
-                    <div class="lesson-num"><span>4</span></div>
-                    <div>
-                        <div class="lesson-title-text">Layout & Composition Principles</div>
-                        <span class="lesson-duration">25:30</span>
-                    </div>
-                </li>
-                <li class="lesson-item" data-title="Logo Design Workshop">
-                    <div class="lesson-num"><span>5</span></div>
-                    <div>
-                        <div class="lesson-title-text">Logo Design Workshop</div>
-                        <span class="lesson-duration">40:15</span>
-                    </div>
-                </li>
-                <li class="lesson-item" data-title="Portfolio Building">
-                    <div class="lesson-num"><span>6</span></div>
-                    <div>
-                        <div class="lesson-title-text">Portfolio Building</div>
-                        <span class="lesson-duration">30:00</span>
-                    </div>
-                </li>
-            </ul>
+            <ul class="lesson-list" id="lesson-list" aria-label="Course topics"></ul>
 
             <div class="sidebar-footer">
                 <a href="courses.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Courses</a>
@@ -682,13 +692,24 @@
         <!-- Main Content -->
         <main class="main-content">
             
+            <section class="course-summary" aria-labelledby="course-title-main">
+                <p class="course-meta" id="course-meta"></p>
+                <h2 id="course-title-main"></h2>
+                <p id="course-description"></p>
+            </section>
+
             <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Course Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <div class="video-resource-card">
+                    <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+                    <h2>Topic video resource</h2>
+                    <p id="video-description">Open a YouTube search for a lesson related to the selected topic.</p>
+                    <a id="topic-video-link" href="https://www.youtube.com/results?search_query=Graphic+Design+Pro+Design+Briefs" target="_blank" rel="noopener noreferrer">Find a related lesson on YouTube</a>
+                </div>
             </div>
 
             <div class="lesson-header-main">
                 <div>
-                    <h1 id="main-lesson-title">Typography Fundamentals <span class="badge" id="completion-badge">Completed</span></h1>
+                    <h1 id="main-lesson-title">Course topic</h1>
                 </div>
                 <button class="btn-success" id="btn-complete-lesson">
                     <i class="fa-solid fa-check"></i> Mark as Complete
@@ -697,7 +718,7 @@
 
             <div class="lesson-notes">
                 <h4>Lesson Notes</h4>
-                <p>Typography is the art and technique of arranging type to make written language legible, readable, and appealing when displayed. The arrangement of type involves selecting typefaces, point sizes, line lengths, line-spacing (leading), and letter-spacing (tracking), and adjusting the space between pairs of letters (kerning). In this lesson, we will explore how typography influences user perception and how to combine fonts effectively for digital and print mediums.</p>
+                <p id="topic-notes"></p>
             </div>
 
             <!-- Tabs Section -->
@@ -712,36 +733,37 @@
 
                 <!-- Tab 1: Downloads -->
                 <div class="tab-content active" id="tab-downloads">
+                    <p class="text-muted">These study files are generated in your browser from this course's learning content.</p>
                     <ul class="resource-list">
                         <li class="resource-item">
                             <div class="resource-info">
                                 <i class="fa-regular fa-file-pdf resource-icon"></i>
                                 <div>
-                                    <strong>Typography Guide</strong>
-                                    <div class="text-muted" style="font-size: 0.8rem;">PDF Document • 2.4 MB</div>
+                                    <strong>Course overview</strong>
+                                    <div class="text-muted" style="font-size: 0.8rem;">Text file</div>
                                 </div>
                             </div>
-                            <button class="btn-download"><i class="fa-solid fa-download"></i> Download</button>
+                            <button class="btn-download" type="button" data-course-download="overview"><i class="fa-solid fa-download"></i> Download</button>
                         </li>
                         <li class="resource-item">
                             <div class="resource-info">
-                                <i class="fa-regular fa-file-powerpoint resource-icon" style="color: #d97706;"></i>
+                                <i class="fa-regular fa-file-lines resource-icon" style="color: #d97706;"></i>
                                 <div>
-                                    <strong>Color Wheel Presentation</strong>
-                                    <div class="text-muted" style="font-size: 0.8rem;">PPTX File • 5.1 MB</div>
+                                    <strong>Topic notes</strong>
+                                    <div class="text-muted" style="font-size: 0.8rem;">Text file</div>
                                 </div>
                             </div>
-                            <button class="btn-download"><i class="fa-solid fa-download"></i> Download</button>
+                            <button class="btn-download" type="button" data-course-download="notes"><i class="fa-solid fa-download"></i> Download</button>
                         </li>
                         <li class="resource-item">
                             <div class="resource-info">
-                                <i class="fa-regular fa-file-zipper resource-icon" style="color: #6366f1;"></i>
+                                <i class="fa-regular fa-file-lines resource-icon" style="color: #6366f1;"></i>
                                 <div>
-                                    <strong>Design Assets Pack</strong>
-                                    <div class="text-muted" style="font-size: 0.8rem;">ZIP Archive • 145 MB</div>
+                                    <strong>Assignment brief</strong>
+                                    <div class="text-muted" style="font-size: 0.8rem;">Text file</div>
                                 </div>
                             </div>
-                            <button class="btn-download"><i class="fa-solid fa-download"></i> Download</button>
+                            <button class="btn-download" type="button" data-course-download="assignment"><i class="fa-solid fa-download"></i> Download</button>
                         </li>
                     </ul>
                 </div>
@@ -750,17 +772,18 @@
                 <div class="tab-content" id="tab-assignments">
                     <div class="assignment-card">
                         <div class="assignment-header">
-                            <h4>Design a Logo</h4>
+                            <h4 id="assignment-title">Course assignment</h4>
                             <div class="assignment-meta">
                                 <span><i class="fa-regular fa-clock"></i> Due in 7 days</span> | 
                                 <span><i class="fa-solid fa-star" style="color: var(--warning);"></i> 100 Marks</span>
                             </div>
                         </div>
-                        <p>Create a responsive logo design for a fictional tech startup called "NovaStream". Ensure you provide a monochromatic version and a full-color version.</p>
+                        <p id="assignment-brief"></p>
+                        <p class="text-muted">This browser-only demo records submission details locally. It does not send files to an instructor.</p>
                         
                         <form class="submission-form" id="assignment-form">
-                            <textarea placeholder="Add any comments or links to your work..." required></textarea>
-                            <input type="file" required>
+                            <textarea placeholder="Describe your work or include a link..." required></textarea>
+                            <input type="file" aria-label="Choose your assignment file" required>
                             <button type="submit" class="btn-success" style="justify-self: start;">Submit Assignment</button>
                         </form>
                     </div>
@@ -773,7 +796,7 @@
                             <h4 style="margin: 0 0 5px 0;">Q&A Session with Star Wanjiru</h4>
                             <div class="text-muted" style="font-size: 0.85rem;"><i class="fa-regular fa-calendar"></i> Friday, 10:00 AM EAT</div>
                         </div>
-                        <a href="#" class="btn-success" style="text-decoration: none;">Join via Google Meet</a>
+                        <a href="contact.html" class="btn-success" style="text-decoration: none;">Request session details</a>
                     </div>
                 </div>
 
@@ -784,28 +807,28 @@
                             <div class="message">
                                 <div class="avatar">S</div>
                                 <div>
-                                    <div class="msg-bubble">Does anyone know good resources for free fonts?</div>
+                                    <div class="msg-bubble">What is a good way to practise the skills in this course?</div>
                                     <div class="msg-meta">Sam • 2 hrs ago</div>
                                 </div>
                             </div>
                             <div class="message">
                                 <div class="avatar" style="background:#8b5cf6;">M</div>
                                 <div>
-                                    <div class="msg-bubble">Google Fonts and FontSquirrel are my go-to!</div>
+                                    <div class="msg-bubble">Start with the topic notes, then try the course assignment in small steps.</div>
                                     <div class="msg-meta">Maria • 1 hr ago</div>
                                 </div>
                             </div>
                             <div class="message mine">
                                 <div class="avatar">U</div>
                                 <div>
-                                    <div class="msg-bubble">Thanks! This typography lesson is really eye-opening.</div>
+                                    <div class="msg-bubble">Thanks, that gives me a useful place to start.</div>
                                     <div class="msg-meta">You • Just now</div>
                                 </div>
                             </div>
                         </div>
                         <div class="chat-input-area">
                             <input type="text" id="chat-input" placeholder="Type a message...">
-                            <button class="btn-send" id="btn-send-msg"><i class="fa-solid fa-paper-plane"></i></button>
+                            <button class="btn-send" id="btn-send-msg" type="button" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button>
                         </div>
                     </div>
                 </div>
@@ -815,11 +838,11 @@
                     <div class="review-form">
                         <h4>Leave a Review</h4>
                         <div class="star-rating" id="review-stars">
-                            <i class="fa-solid fa-star star" data-val="1"></i>
-                            <i class="fa-solid fa-star star" data-val="2"></i>
-                            <i class="fa-solid fa-star star" data-val="3"></i>
-                            <i class="fa-solid fa-star star" data-val="4"></i>
-                            <i class="fa-solid fa-star star" data-val="5"></i>
+                            <i class="fa-solid fa-star star" data-val="1" role="button" tabindex="0" aria-label="1 star"></i>
+                            <i class="fa-solid fa-star star" data-val="2" role="button" tabindex="0" aria-label="2 stars"></i>
+                            <i class="fa-solid fa-star star" data-val="3" role="button" tabindex="0" aria-label="3 stars"></i>
+                            <i class="fa-solid fa-star star" data-val="4" role="button" tabindex="0" aria-label="4 stars"></i>
+                            <i class="fa-solid fa-star star" data-val="5" role="button" tabindex="0" aria-label="5 stars"></i>
                         </div>
                         <form id="review-submit-form">
                             <textarea placeholder="Write your review here..." required></textarea>
@@ -856,163 +879,295 @@
 
     <div class="toast-container" id="toast-container"></div>
 
+    <script src="js/course-data.js"></script>
     <script src="js/main.js"></script>
     <script>
-        // Page Loader
-        window.addEventListener('load', () => {
-            const loader = document.getElementById('page-loader');
-            loader.classList.add('hidden');
-            setTimeout(() => { loader.style.display = 'none'; }, 500);
-        });
+        (() => {
+            const courseId = new URLSearchParams(location.search).get('course') || 'graphic-design-pro';
+            const course = window.LMS_COURSES[courseId];
+            const wrap = document.getElementById('course-detail-wrap');
 
-        // Toast functionality
-        function showToast(message) {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = 'toast';
-            toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${message}`;
-            container.appendChild(toast);
-            
-            // Trigger animation
-            setTimeout(() => toast.classList.add('show'), 10);
-            
-            // Remove after 3s
-            setTimeout(() => {
-                toast.classList.remove('show');
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
-
-        // Sidebar Lesson Click
-        const lessonItems = document.querySelectorAll('.lesson-item');
-        const mainTitle = document.getElementById('main-lesson-title');
-        
-        lessonItems.forEach(item => {
-            item.addEventListener('click', () => {
-                // Remove active class from all
-                lessonItems.forEach(i => i.classList.remove('active'));
-                // Add to clicked
-                item.classList.add('active');
-                // Update title (preserve badge if we wanted to, but we'll just set text and recreate badge)
-                const titleText = item.getAttribute('data-title');
-                const isDone = item.querySelector('.lesson-num').classList.contains('done');
-                
-                mainTitle.innerHTML = `${titleText} <span class="badge" id="completion-badge" style="display: ${isDone ? 'inline-block' : 'none'}">Completed</span>`;
-                
-                // Reset complete button if not done
-                const completeBtn = document.getElementById('btn-complete-lesson');
-                if(isDone) {
-                    completeBtn.disabled = true;
-                    completeBtn.innerHTML = '<i class="fa-solid fa-check-double"></i> Completed';
-                } else {
-                    completeBtn.disabled = false;
-                    completeBtn.innerHTML = '<i class="fa-solid fa-check"></i> Mark as Complete';
-                }
-            });
-        });
-
-        // Complete Lesson Button
-        document.getElementById('btn-complete-lesson').addEventListener('click', function() {
-            const activeLesson = document.querySelector('.lesson-item.active');
-            if(activeLesson) {
-                const numIcon = activeLesson.querySelector('.lesson-num');
-                if(!numIcon.classList.contains('done')) {
-                    numIcon.classList.add('done');
-                    showToast('Lesson completed!');
-                    
-                    this.disabled = true;
-                    this.innerHTML = '<i class="fa-solid fa-check-double"></i> Completed';
-                    
-                    document.getElementById('completion-badge').style.display = 'inline-block';
-                    
-                    // Update progress (recalculate)
-                    const total = document.querySelectorAll('.lesson-item').length;
-                    const doneCount = document.querySelectorAll('.lesson-num.done').length;
-                    const pct = Math.round((doneCount / total) * 100);
-                    
-                    document.getElementById('progress-percent').innerText = `${pct}%`;
-                    document.getElementById('progress-fill').style.width = `${pct}%`;
-                }
+            function showToast(message, type = 'success') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                const icon = document.createElement('i');
+                icon.className = `fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}`;
+                icon.setAttribute('aria-hidden', 'true');
+                const text = document.createElement('span');
+                text.textContent = message;
+                toast.append(icon, text);
+                container.appendChild(toast);
+                setTimeout(() => toast.classList.add('show'), 10);
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3500);
             }
-        });
 
-        // Tabs functionality
-        const tabBtns = document.querySelectorAll('.tab-btn');
-        const tabContents = document.querySelectorAll('.tab-content');
+            if (!course) {
+                document.title = 'Course Not Found | Nature Club';
+                wrap.replaceChildren();
+                wrap.style.display = 'block';
+                wrap.style.height = 'auto';
+                const message = document.createElement('main');
+                message.className = 'main-content';
+                const heading = document.createElement('h1');
+                heading.textContent = 'Course not found';
+                const detail = document.createElement('p');
+                detail.textContent = 'The requested course is not available. Browse the course catalogue to choose a current course.';
+                const link = document.createElement('a');
+                link.className = 'btn-success';
+                link.href = 'courses.html';
+                link.textContent = 'Browse Courses';
+                message.append(heading, detail, link);
+                wrap.appendChild(message);
+                return;
+            }
 
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                tabBtns.forEach(b => b.classList.remove('active'));
-                tabContents.forEach(c => c.classList.remove('active'));
-                
-                btn.classList.add('active');
-                document.getElementById(btn.getAttribute('data-target')).classList.add('active');
+            document.title = `${course.title} | Nature Club`;
+            document.getElementById('sidebar-course-title').textContent = course.title;
+            document.getElementById('sidebar-course-description').textContent = course.description;
+            document.getElementById('course-title-main').textContent = course.title;
+            document.getElementById('course-meta').textContent = `${course.category} | ${course.level} | ${course.duration}`;
+            document.getElementById('course-description').textContent = course.description;
+            document.getElementById('assignment-title').textContent = course.assignment.title;
+            document.getElementById('assignment-brief').textContent = course.assignment.brief;
+
+            const progressKey = `nature-club-course-progress:${courseId}`;
+            const lessonList = document.getElementById('lesson-list');
+            const lessonTitle = document.getElementById('main-lesson-title');
+            const topicNotes = document.getElementById('topic-notes');
+            const videoLink = document.getElementById('topic-video-link');
+            const videoDescription = document.getElementById('video-description');
+            const completeButton = document.getElementById('btn-complete-lesson');
+            const lessonItems = [];
+            let activeTopicIndex = 0;
+            let completedTopics = new Set();
+
+            try {
+                const stored = JSON.parse(localStorage.getItem(progressKey) || '[]');
+                if (!Array.isArray(stored) || stored.some(index =>
+                    !Number.isInteger(index) || index < 0 || index >= course.topics.length
+                )) {
+                    throw new Error('Saved course progress has an unexpected format.');
+                }
+                completedTopics = new Set(stored);
+            } catch (error) {
+                console.error('Unable to load saved course progress.', error);
+                showToast('Saved progress could not be loaded. Progress will be available for this visit.', 'warning');
+            }
+
+            function updateProgress() {
+                const percent = Math.round((completedTopics.size / course.topics.length) * 100);
+                document.getElementById('progress-percent').textContent = `${percent}%`;
+                document.getElementById('progress-fill').style.width = `${percent}%`;
+                lessonItems.forEach((item, index) => {
+                    item.classList.toggle('active', index === activeTopicIndex);
+                    item.querySelector('.lesson-num').classList.toggle('done', completedTopics.has(index));
+                });
+
+                const topic = course.topics[activeTopicIndex];
+                lessonTitle.textContent = topic.title;
+                if (completedTopics.has(activeTopicIndex)) {
+                    const badge = document.createElement('span');
+                    badge.className = 'badge';
+                    badge.style.display = 'inline-block';
+                    badge.textContent = 'Completed';
+                    lessonTitle.append(' ', badge);
+                }
+                topicNotes.textContent = topic.notes;
+                videoDescription.textContent = `Find a video lesson about ${topic.title} for the ${course.title} course.`;
+                videoLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${course.title} ${topic.title} tutorial`)}`;
+                completeButton.disabled = completedTopics.has(activeTopicIndex);
+                completeButton.innerHTML = completedTopics.has(activeTopicIndex)
+                    ? '<i class="fa-solid fa-check-double" aria-hidden="true"></i> Completed'
+                    : '<i class="fa-solid fa-check" aria-hidden="true"></i> Mark as Complete';
+            }
+
+            course.topics.forEach((topic, index) => {
+                const item = document.createElement('li');
+                item.className = 'lesson-item';
+                item.dataset.topicIndex = String(index);
+                const number = document.createElement('div');
+                number.className = 'lesson-num';
+                const numberText = document.createElement('span');
+                numberText.textContent = String(index + 1);
+                number.appendChild(numberText);
+                const content = document.createElement('div');
+                const title = document.createElement('div');
+                title.className = 'lesson-title-text';
+                title.textContent = topic.title;
+                const label = document.createElement('span');
+                label.className = 'lesson-duration';
+                label.textContent = `Topic ${index + 1}`;
+                content.append(title, label);
+                item.append(number, content);
+                item.addEventListener('click', () => {
+                    activeTopicIndex = index;
+                    updateProgress();
+                });
+                lessonItems.push(item);
+                lessonList.appendChild(item);
             });
-        });
 
-        // Assignment Submission
-        document.getElementById('assignment-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            showToast('Assignment submitted successfully!');
-            e.target.reset();
-        });
+            updateProgress();
 
-        // Chat functionality
-        const chatInput = document.getElementById('chat-input');
-        const btnSendMsg = document.getElementById('btn-send-msg');
-        const chatBox = document.getElementById('chat-box');
+            completeButton.addEventListener('click', () => {
+                completedTopics.add(activeTopicIndex);
+                try {
+                    localStorage.setItem(progressKey, JSON.stringify(Array.from(completedTopics)));
+                    showToast('Topic completed and progress saved in this browser.');
+                } catch (error) {
+                    console.error('Unable to save course progress.', error);
+                    showToast('Topic marked complete for this visit, but progress could not be saved.', 'error');
+                }
+                updateProgress();
+            });
 
-        function sendMessage() {
-            const msg = chatInput.value.trim();
-            if(msg) {
-                const msgHTML = `
-                <div class="message mine">
-                    <div class="avatar">U</div>
-                    <div>
-                        <div class="msg-bubble">${msg}</div>
-                        <div class="msg-meta">You • Just now</div>
-                    </div>
-                </div>`;
-                chatBox.insertAdjacentHTML('beforeend', msgHTML);
+            document.querySelectorAll('.tab-nav .tab-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-nav .tab-btn').forEach(tab => tab.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                    button.classList.add('active');
+                    document.getElementById(button.dataset.target)?.classList.add('active');
+                });
+            });
+
+            document.querySelectorAll('[data-course-download]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const kind = button.dataset.courseDownload;
+                    const contents = {
+                        overview: `${course.title}\n${course.category} | ${course.level} | ${course.duration}\n\n${course.description}\n\nTopics:\n${course.topics.map((topic, index) => `${index + 1}. ${topic.title}`).join('\n')}`,
+                        notes: course.topics.map((topic, index) => `${index + 1}. ${topic.title}\n${topic.notes}`).join('\n\n'),
+                        assignment: `${course.assignment.title}\n\n${course.assignment.brief}`
+                    };
+                    const file = new Blob([contents[kind]], { type: 'text/plain;charset=utf-8' });
+                    const url = URL.createObjectURL(file);
+                    const download = document.createElement('a');
+                    download.href = url;
+                    download.download = `${courseId}-${kind}.txt`;
+                    download.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    showToast('Your study file has been downloaded.');
+                });
+            });
+
+            document.getElementById('assignment-form').addEventListener('submit', event => {
+                event.preventDefault();
+                const form = event.currentTarget;
+                const file = form.querySelector('input[type="file"]').files[0];
+                const submission = {
+                    courseId,
+                    title: course.assignment.title,
+                    notes: form.querySelector('textarea').value.trim(),
+                    fileName: file.name,
+                    submittedAt: new Date().toISOString()
+                };
+                try {
+                    localStorage.setItem(`nature-club-submission:${courseId}`, JSON.stringify(submission));
+                    showToast('Submission details recorded in this browser demo; they were not sent to an instructor.');
+                    form.reset();
+                } catch (error) {
+                    console.error('Unable to save assignment details.', error);
+                    showToast('Submission details could not be saved in this browser.', 'error');
+                }
+            });
+
+            const chatInput = document.getElementById('chat-input');
+            const chatBox = document.getElementById('chat-box');
+
+            function sendMessage() {
+                const messageText = chatInput.value.trim();
+                if (!messageText) return;
+                const message = document.createElement('div');
+                message.className = 'message mine';
+                const avatar = document.createElement('div');
+                avatar.className = 'avatar';
+                avatar.textContent = 'U';
+                const content = document.createElement('div');
+                const bubble = document.createElement('div');
+                bubble.className = 'msg-bubble';
+                bubble.textContent = messageText;
+                const meta = document.createElement('div');
+                meta.className = 'msg-meta';
+                meta.textContent = 'You | Just now';
+                content.append(bubble, meta);
+                message.append(avatar, content);
+                chatBox.appendChild(message);
                 chatInput.value = '';
                 chatBox.scrollTop = chatBox.scrollHeight;
             }
-        }
 
-        btnSendMsg.addEventListener('click', sendMessage);
-        chatInput.addEventListener('keypress', (e) => {
-            if(e.key === 'Enter') sendMessage();
-        });
+            document.getElementById('btn-send-msg').addEventListener('click', sendMessage);
+            chatInput.addEventListener('keydown', event => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    sendMessage();
+                }
+            });
 
-        // Review Stars functionality
-        const stars = document.querySelectorAll('#review-stars .star');
-        let rating = 0;
-        stars.forEach(star => {
-            star.addEventListener('click', () => {
-                rating = star.getAttribute('data-val');
-                stars.forEach(s => {
-                    if(s.getAttribute('data-val') <= rating) {
-                        s.classList.replace('fa-regular', 'fa-solid');
-                        s.style.color = 'var(--warning)';
-                    } else {
-                        s.style.color = '#d1d5db';
+            const stars = Array.from(document.querySelectorAll('#review-stars .star'));
+            const reviewList = document.querySelector('.review-list');
+            let selectedRating = 0;
+
+            function setRating(value) {
+                selectedRating = value;
+                stars.forEach(star => {
+                    const selected = Number(star.dataset.val) <= selectedRating;
+                    star.style.color = selected ? 'var(--warning)' : '#d1d5db';
+                    star.setAttribute('aria-pressed', String(selected));
+                });
+            }
+
+            function addReview(rating, text) {
+                const card = document.createElement('div');
+                card.className = 'review-card';
+                const header = document.createElement('div');
+                header.className = 'review-header';
+                const author = document.createElement('strong');
+                author.textContent = 'You';
+                const starsDisplay = document.createElement('div');
+                starsDisplay.className = 'stars-display';
+                for (let index = 0; index < 5; index += 1) {
+                    const star = document.createElement('i');
+                    star.className = index < rating ? 'fa-solid fa-star' : 'fa-regular fa-star';
+                    star.setAttribute('aria-hidden', 'true');
+                    starsDisplay.appendChild(star);
+                }
+                const body = document.createElement('p');
+                body.style.margin = '0';
+                body.style.fontSize = '0.9rem';
+                body.textContent = text;
+                header.append(author, starsDisplay);
+                card.append(header, body);
+                reviewList.prepend(card);
+            }
+
+            stars.forEach(star => {
+                const chooseRating = () => setRating(Number(star.dataset.val));
+                star.addEventListener('click', chooseRating);
+                star.addEventListener('keydown', event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        chooseRating();
                     }
                 });
             });
-        });
 
-        document.getElementById('review-submit-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            if(rating === 0) {
-                alert('Please select a star rating.');
-                return;
-            }
-            showToast('Review submitted successfully!');
-            e.target.reset();
-            rating = 0;
-            stars.forEach(s => s.style.color = '#d1d5db');
-        });
-
+            document.getElementById('review-submit-form').addEventListener('submit', event => {
+                event.preventDefault();
+                const text = event.currentTarget.querySelector('textarea').value.trim();
+                if (!selectedRating) {
+                    showToast('Choose a star rating before submitting your review.', 'warning');
+                    return;
+                }
+                addReview(selectedRating, text);
+                event.currentTarget.reset();
+                setRating(0);
+                showToast('Your review is shown in this browser demo only.');
+            });
+        })();
     </script>
 </body>
 </html>

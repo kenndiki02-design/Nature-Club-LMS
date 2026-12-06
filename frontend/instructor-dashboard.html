@@ -582,9 +582,9 @@
         <!-- Sidebar -->
         <aside class="dash-sidebar" id="dash-sidebar">
             <div class="user-profile-sm">
-                <div class="user-avatar">SM</div>
-                <h3>Star Mwangi</h3>
-                <p>👩‍🏫 Instructor</p>
+                <div class="user-avatar" data-session-initials>SM</div>
+                <h3 data-session-name>Star Mwangi</h3>
+                <p>Instructor</p>
             </div>
             
             <ul class="dash-nav">
@@ -599,7 +599,7 @@
             
             <ul class="dash-account">
                 <li><a href="profile.html"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
-                <li><a href="login.html" class="text-danger"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                <li><a href="login.html" class="text-danger" data-auth-logout><i class="fas fa-sign-out-alt"></i> Logout</a></li>
             </ul>
         </aside>
 
@@ -650,7 +650,8 @@
                     <!-- Quick Add Course Form -->
                     <div class="form-card">
                         <h3><i class="fas fa-bolt"></i> Quick Add Course</h3>
-                        <form id="quick-course-form" onsubmit="event.preventDefault(); showToast('Course created successfully!'); this.reset();">
+                        <p class="text-muted">This dashboard uses sample data. Course and content forms do not publish material or send it to students.</p>
+                        <form id="quick-course-form" onsubmit="event.preventDefault(); showToast('This browser demo cannot publish or save a course. Contact the LMS administrator to create a real course.');">
                             <div class="form-group">
                                 <label>Course Title</label>
                                 <input type="text" class="form-control" required placeholder="e.g. Advanced Wildlife Photography">
@@ -744,9 +745,9 @@
                                 <span><i class="fas fa-book-open"></i> 6 Lessons</span>
                             </div>
                             <div class="inst-course-actions">
-                                <button class="btn-sm btn-manage" onclick="showToast('Manage Course modal opened')"><i class="fas fa-edit"></i> Manage</button>
-                                <button class="btn-sm btn-archive"><i class="fas fa-archive"></i> Archive</button>
-                                <button class="btn-sm btn-delete" onclick="if(confirm('Are you sure?')) showToast('Course deleted');"><i class="fas fa-trash"></i> Delete</button>
+                                <button class="btn-sm btn-manage" type="button" data-manage-course><i class="fas fa-edit"></i> Manage</button>
+                                <button class="btn-sm btn-archive" type="button" data-toggle-course-archive><i class="fas fa-archive"></i> Archive</button>
+                                <button class="btn-sm btn-delete" type="button" data-delete-course><i class="fas fa-trash"></i> Delete</button>
                             </div>
                         </div>
                     </div>
@@ -762,9 +763,9 @@
                                 <span><i class="fas fa-book-open"></i> 5 Lessons</span>
                             </div>
                             <div class="inst-course-actions">
-                                <button class="btn-sm btn-manage"><i class="fas fa-edit"></i> Manage</button>
-                                <button class="btn-sm btn-archive"><i class="fas fa-archive"></i> Archive</button>
-                                <button class="btn-sm btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                                <button class="btn-sm btn-manage" type="button" data-manage-course><i class="fas fa-edit"></i> Manage</button>
+                                <button class="btn-sm btn-archive" type="button" data-toggle-course-archive><i class="fas fa-archive"></i> Archive</button>
+                                <button class="btn-sm btn-delete" type="button" data-delete-course><i class="fas fa-trash"></i> Delete</button>
                             </div>
                         </div>
                     </div>
@@ -780,9 +781,9 @@
                                 <span><i class="fas fa-book-open"></i> 4 Lessons</span>
                             </div>
                             <div class="inst-course-actions">
-                                <button class="btn-sm btn-manage"><i class="fas fa-edit"></i> Manage</button>
-                                <button class="btn-sm btn-archive"><i class="fas fa-box-open"></i> Unarchive</button>
-                                <button class="btn-sm btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                                <button class="btn-sm btn-manage" type="button" data-manage-course><i class="fas fa-edit"></i> Manage</button>
+                                <button class="btn-sm btn-archive" type="button" data-toggle-course-archive><i class="fas fa-box-open"></i> Unarchive</button>
+                                <button class="btn-sm btn-delete" type="button" data-delete-course><i class="fas fa-trash"></i> Delete</button>
                             </div>
                         </div>
                     </div>
@@ -814,7 +815,7 @@
                     </div>
                     
                     <!-- Lesson Form -->
-                    <form id="form-lesson" class="content-form active" onsubmit="event.preventDefault(); showToast('Lesson added successfully!'); this.reset();">
+                    <form id="form-lesson" class="content-form active" onsubmit="event.preventDefault(); showToast('Lesson details are not saved or published in this browser demo.');">
                         <div class="form-group">
                             <label>Lesson Title</label>
                             <input type="text" class="form-control" required>
@@ -835,7 +836,7 @@
                     </form>
                     
                     <!-- Resource Form -->
-                    <form id="form-resource" class="content-form" onsubmit="event.preventDefault(); showToast('Resource uploaded!'); this.reset();">
+                    <form id="form-resource" class="content-form" onsubmit="event.preventDefault(); showToast('Resources are not uploaded or published in this browser demo.');">
                         <div class="form-group">
                             <label>Resource Title</label>
                             <input type="text" class="form-control" required>
@@ -848,7 +849,7 @@
                     </form>
                     
                     <!-- Assignment Form -->
-                    <form id="form-assignment" class="content-form" onsubmit="event.preventDefault(); showToast('Assignment created!'); this.reset();">
+                    <form id="form-assignment" class="content-form" onsubmit="event.preventDefault(); showToast('Assignment details are not saved or published in this browser demo.');">
                         <div class="form-group">
                             <label>Assignment Title</label>
                             <input type="text" class="form-control" required>
@@ -871,7 +872,7 @@
                     </form>
                     
                     <!-- Live Class Form -->
-                    <form id="form-live" class="content-form" onsubmit="event.preventDefault(); showToast('Live class scheduled!'); this.reset();">
+                    <form id="form-live" class="content-form" onsubmit="event.preventDefault(); showToast('This browser demo cannot schedule or publish a live class.');">
                         <div class="form-group">
                             <label>Class Topic</label>
                             <input type="text" class="form-control" required>
@@ -952,7 +953,7 @@
                                 <td>Graphic Design Pro</td>
                                 <td>Oct 10, 9:00 AM</td>
                                 <td><span class="status-badge status-graded">85/100</span></td>
-                                <td><button class="btn-sm btn-manage" style="opacity: 0.5;">Edit</button></td>
+                                <td><span class="btn-sm btn-manage" title="Editing sample student records is not available in this demo">Edit unavailable</span></td>
                             </tr>
                             
                             <tr>
@@ -961,7 +962,7 @@
                                 <td>Online Marketing</td>
                                 <td>Oct 09, 4:45 PM</td>
                                 <td><span class="status-badge status-graded">92/100</span></td>
-                                <td><button class="btn-sm btn-manage" style="opacity: 0.5;">Edit</button></td>
+                                <td><span class="btn-sm btn-manage" title="Editing sample student records is not available in this demo">Edit unavailable</span></td>
                             </tr>
 
                             <tr>
@@ -970,7 +971,7 @@
                                 <td>Graphic Design Pro</td>
                                 <td>Oct 08, 11:20 AM</td>
                                 <td><span class="status-badge status-graded">78/100</span></td>
-                                <td><button class="btn-sm btn-manage" style="opacity: 0.5;">Edit</button></td>
+                                <td><span class="btn-sm btn-manage" title="Editing sample student records is not available in this demo">Edit unavailable</span></td>
                             </tr>
                         </tbody>
                     </table>
@@ -984,8 +985,8 @@
                 </div>
                 
                 <div class="search-bar">
-                    <input type="text" placeholder="Search students by name or email...">
-                    <button><i class="fas fa-search"></i> Search</button>
+                    <input type="text" id="student-search" placeholder="Search students by name or email...">
+                    <button type="button" id="student-search-button"><i class="fas fa-search"></i> Search</button>
                 </div>
                 
                 <div class="table-responsive">
@@ -1101,7 +1102,7 @@
                             <p style="margin:0; font-size:0.9rem; color:#666;"><i class="far fa-clock"></i> Today, 2:00 PM • Graphic Design Pro</p>
                         </div>
                         <div>
-                            <button class="btn-sm btn-manage" style="background:#40916c; color:white;"><i class="fas fa-video"></i> Start Meeting</button>
+                            <a class="btn-sm btn-manage" href="contact.html"><i class="fas fa-video"></i> Request meeting link</a>
                         </div>
                     </div>
                     
@@ -1111,7 +1112,7 @@
                             <p style="margin:0; font-size:0.9rem; color:#666;"><i class="far fa-clock"></i> Tomorrow, 10:00 AM • Online Marketing</p>
                         </div>
                         <div>
-                            <button class="btn-sm btn-manage"><i class="fas fa-edit"></i> Edit</button>
+                            <button class="btn-sm btn-manage" type="button" data-demo-message="This session is sample data. Use Schedule New to add a session in the form.">Edit</button>
                         </div>
                     </div>
                 </div>
@@ -1133,7 +1134,7 @@
             <section id="panel-notifications" class="dash-panel">
                 <div class="dash-header">
                     <h2>Notifications</h2>
-                    <button class="btn-sm btn-manage"><i class="fas fa-check-double"></i> Mark all read</button>
+                    <button class="btn-sm btn-manage" type="button" data-mark-all-read><i class="fas fa-check-double"></i> Mark all read</button>
                 </div>
                 
                 <div class="form-card" style="padding: 0;">
@@ -1183,6 +1184,8 @@
 
     <!-- Scripts -->
     <script src="js/main.js"></script>
+    <script src="js/demo-credentials.js"></script>
+    <script src="js/auth.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // Dashboard Panel Switching
@@ -1247,6 +1250,62 @@
                     }
                 });
             });
+
+            document.querySelectorAll('[data-manage-course]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const courseName = button.closest('.inst-course-card').querySelector('h3').textContent;
+                    document.querySelector('.dash-nav [data-panel="content"]').click();
+                    const courseSelect = document.getElementById('content-course-select');
+                    const courseOption = Array.from(courseSelect.options).find(option => option.textContent === courseName);
+                    if (courseOption) courseSelect.value = courseOption.value;
+                    document.querySelector('.content-tab-btn[data-target="form-lesson"]').click();
+                });
+            });
+
+            document.querySelectorAll('[data-toggle-course-archive]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const badge = button.closest('.inst-course-card').querySelector('.inst-course-badge');
+                    const archived = badge.classList.toggle('archived');
+                    badge.classList.toggle('active', !archived);
+                    badge.textContent = archived ? 'Archived' : 'Active';
+                    button.innerHTML = archived
+                        ? '<i class="fas fa-box-open" aria-hidden="true"></i> Unarchive'
+                        : '<i class="fas fa-archive" aria-hidden="true"></i> Archive';
+                    showToast(`Course marked ${archived ? 'archived' : 'active'} in this view only.`);
+                });
+            });
+
+            document.querySelectorAll('[data-delete-course]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const card = button.closest('.inst-course-card');
+                    const courseName = card.querySelector('h3').textContent;
+                    if (!confirm(`Remove ${courseName} from this dashboard view? This will not change server data.`)) return;
+                    card.remove();
+                    showToast('Sample course removed from this view.');
+                });
+            });
+
+            const studentSearch = document.getElementById('student-search');
+            const filterStudents = () => {
+                const query = studentSearch.value.trim().toLowerCase();
+                document.querySelectorAll('#panel-students tbody tr').forEach(row => {
+                    row.hidden = !row.textContent.toLowerCase().includes(query);
+                });
+            };
+            document.getElementById('student-search-button').addEventListener('click', filterStudents);
+            studentSearch.addEventListener('keydown', event => {
+                if (event.key === 'Enter') filterStudents();
+            });
+
+            document.querySelector('[data-mark-all-read]').addEventListener('click', event => {
+                document.querySelectorAll('#panel-notifications li').forEach(item => {
+                    item.style.backgroundColor = 'transparent';
+                    item.dataset.read = 'true';
+                });
+                event.currentTarget.textContent = 'All notifications read';
+                event.currentTarget.disabled = true;
+                showToast('Notifications marked as read for this visit.');
+            });
         });
 
         // Toast Notification Function
@@ -1276,7 +1335,7 @@
             // Hide grading row
             form.closest('tr').style.display = 'none';
             
-            showToast('Grade submitted successfully!');
+            showToast('Grade updated in this dashboard view. It was not sent to the student.');
         };
     </script>
 </body>

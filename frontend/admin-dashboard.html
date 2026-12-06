@@ -391,7 +391,7 @@
 
     <!-- Navbar -->
     <nav class="navbar">
-        <a href="#" class="nav-brand">
+        <a href="index.html" class="nav-brand">
             <img src="static/images/pics/logo.png" alt="Nature Club" onerror="this.src='https://via.placeholder.com/40x40/2d6a4f/ffffff?text=NC'">
             <span>Nature Club Admin</span>
         </a>
@@ -420,7 +420,7 @@
                 <li><a class="nav-link" data-panel="certificates"><i class="fas fa-certificate"></i> Certificates</a></li>
                 <li><a class="nav-link" data-panel="announcements"><i class="fas fa-bullhorn"></i> Announcements</a></li>
                 <li><a class="nav-link" data-panel="reports"><i class="fas fa-chart-bar"></i> Reports</a></li>
-                <li class="account-sep"><a href="#" class="nav-link danger" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                <li class="account-sep"><a href="login.html" class="nav-link danger" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
             </ul>
         </aside>
 
@@ -587,22 +587,22 @@
             <div class="panel" id="panel-users">
                 <div class="dash-header">
                     <h2>User Management</h2>
-                    <button class="btn-primary" onclick="showToast('Exporting user list...', 'info')"><i class="fas fa-download"></i> Export Users</button>
+                    <button class="btn-primary" type="button" onclick="exportTableCsv('#panel-users table', 'sample-users.csv')"><i class="fas fa-download"></i> Export Users</button>
                 </div>
                 <div class="card">
                     <div class="controls-bar">
                         <div class="search-box">
                             <i class="fas fa-search"></i>
-                            <input type="text" placeholder="Search users by name or email...">
+                            <input id="user-search" type="search" placeholder="Search users by name or email..." aria-label="Search users by name or email">
                         </div>
                         <div class="filters">
-                            <select>
+                            <select id="user-role-filter" aria-label="Filter users by role">
                                 <option value="">All Roles</option>
                                 <option value="student">Students</option>
                                 <option value="instructor">Instructors</option>
                                 <option value="admin">Admins</option>
                             </select>
-                            <select>
+                            <select id="user-status-filter" aria-label="Filter users by status">
                                 <option value="">All Statuses</option>
                                 <option value="active">Active</option>
                                 <option value="suspended">Suspended</option>
@@ -641,11 +641,7 @@
                             </tbody>
                         </table>
                     </div>
-                    <div class="pagination">
-                        <button class="page-btn active">1</button>
-                        <button class="page-btn">2</button>
-                        <button class="page-btn">3</button>
-                    </div>
+                    <p class="text-muted">Showing all sample user records. Pagination is not needed in this demo.</p>
                 </div>
             </div>
 
@@ -744,7 +740,7 @@
                                     <td>120</td>
                                     <td>24</td>
                                     <td><span class="badge status-active">Published</span></td>
-                                    <td><button class="btn-sm btn-yellow" onclick="document.getElementById('create-course-modal').classList.add('active')">Edit</button> <button class="btn-sm" style="background:#6c757d; color:white;">Archive</button> <button class="btn-sm btn-red" onclick="showToast('Course deleted', 'error')">Delete</button></td>
+                                    <td><button class="btn-sm btn-yellow" type="button" data-demo-message="Editing existing course records is not available in this browser demo.">Edit</button> <button class="btn-sm" type="button" data-admin-archive-course style="background:#6c757d; color:white;">Archive</button> <button class="btn-sm btn-red" type="button" data-admin-delete-course>Delete</button></td>
                                 </tr>
                                 <tr>
                                     <td><strong>Fullstack Web Dev</strong></td>
@@ -752,7 +748,7 @@
                                     <td>95</td>
                                     <td>32</td>
                                     <td><span class="badge status-active">Published</span></td>
-                                    <td><button class="btn-sm btn-yellow" onclick="document.getElementById('create-course-modal').classList.add('active')">Edit</button> <button class="btn-sm" style="background:#6c757d; color:white;">Archive</button> <button class="btn-sm btn-red" onclick="showToast('Course deleted', 'error')">Delete</button></td>
+                                    <td><button class="btn-sm btn-yellow" type="button" data-demo-message="Editing existing course records is not available in this browser demo.">Edit</button> <button class="btn-sm" type="button" data-admin-archive-course style="background:#6c757d; color:white;">Archive</button> <button class="btn-sm btn-red" type="button" data-admin-delete-course>Delete</button></td>
                                 </tr>
                                 <tr>
                                     <td><strong>Digital Marketing 101</strong></td>
@@ -760,7 +756,7 @@
                                     <td>85</td>
                                     <td>15</td>
                                     <td><span class="badge status-active">Published</span></td>
-                                    <td><button class="btn-sm btn-yellow" onclick="document.getElementById('create-course-modal').classList.add('active')">Edit</button> <button class="btn-sm" style="background:#6c757d; color:white;">Archive</button> <button class="btn-sm btn-red" onclick="showToast('Course deleted', 'error')">Delete</button></td>
+                                    <td><button class="btn-sm btn-yellow" type="button" data-demo-message="Editing existing course records is not available in this browser demo.">Edit</button> <button class="btn-sm" type="button" data-admin-archive-course style="background:#6c757d; color:white;">Archive</button> <button class="btn-sm btn-red" type="button" data-admin-delete-course>Delete</button></td>
                                 </tr>
                                 <tr>
                                     <td><strong>Photography for Beginners</strong></td>
@@ -768,7 +764,7 @@
                                     <td>110</td>
                                     <td>18</td>
                                     <td><span class="badge status-active">Published</span></td>
-                                    <td><button class="btn-sm btn-yellow" onclick="document.getElementById('create-course-modal').classList.add('active')">Edit</button> <button class="btn-sm" style="background:#6c757d; color:white;">Archive</button> <button class="btn-sm btn-red" onclick="showToast('Course deleted', 'error')">Delete</button></td>
+                                    <td><button class="btn-sm btn-yellow" type="button" data-demo-message="Editing existing course records is not available in this browser demo.">Edit</button> <button class="btn-sm" type="button" data-admin-archive-course style="background:#6c757d; color:white;">Archive</button> <button class="btn-sm btn-red" type="button" data-admin-delete-course>Delete</button></td>
                                 </tr>
                                 <tr>
                                     <td><strong>Advanced Videography</strong></td>
@@ -776,7 +772,7 @@
                                     <td>42</td>
                                     <td>20</td>
                                     <td><span class="badge status-susp">Draft</span></td>
-                                    <td><button class="btn-sm btn-yellow" onclick="document.getElementById('create-course-modal').classList.add('active')">Edit</button> <button class="btn-sm" style="background:#6c757d; color:white;">Archive</button> <button class="btn-sm btn-red" onclick="showToast('Course deleted', 'error')">Delete</button></td>
+                                    <td><button class="btn-sm btn-yellow" type="button" data-demo-message="Editing existing course records is not available in this browser demo.">Edit</button> <button class="btn-sm" type="button" data-admin-archive-course style="background:#6c757d; color:white;">Archive</button> <button class="btn-sm btn-red" type="button" data-admin-delete-course>Delete</button></td>
                                 </tr>
                                 <tr>
                                     <td><strong>SEO Strategies</strong></td>
@@ -784,7 +780,7 @@
                                     <td>30</td>
                                     <td>10</td>
                                     <td><span class="badge status-susp">Draft</span></td>
-                                    <td><button class="btn-sm btn-yellow" onclick="document.getElementById('create-course-modal').classList.add('active')">Edit</button> <button class="btn-sm" style="background:#6c757d; color:white;">Archive</button> <button class="btn-sm btn-red" onclick="showToast('Course deleted', 'error')">Delete</button></td>
+                                    <td><button class="btn-sm btn-yellow" type="button" data-demo-message="Editing existing course records is not available in this browser demo.">Edit</button> <button class="btn-sm" type="button" data-admin-archive-course style="background:#6c757d; color:white;">Archive</button> <button class="btn-sm btn-red" type="button" data-admin-delete-course>Delete</button></td>
                                 </tr>
                                 <tr>
                                     <td><strong>UI/UX Principles</strong></td>
@@ -792,7 +788,7 @@
                                     <td>0</td>
                                     <td>12</td>
                                     <td><span class="badge status-susp">Draft</span></td>
-                                    <td><button class="btn-sm btn-yellow" onclick="document.getElementById('create-course-modal').classList.add('active')">Edit</button> <button class="btn-sm" style="background:#6c757d; color:white;">Archive</button> <button class="btn-sm btn-red" onclick="showToast('Course deleted', 'error')">Delete</button></td>
+                                    <td><button class="btn-sm btn-yellow" onclick="document.getElementById('create-course-modal').classList.add('active')">Edit</button> <button class="btn-sm" type="button" data-admin-archive-course style="background:#6c757d; color:white;">Archive</button> <button class="btn-sm btn-red" type="button" data-admin-delete-course>Delete</button></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -810,7 +806,7 @@
                     <div class="controls-bar">
                         <div class="search-box">
                             <i class="fas fa-search"></i>
-                            <input type="text" placeholder="Search by certificate # or student name...">
+                            <input id="certificate-search" type="search" placeholder="Search by certificate number or student name..." aria-label="Search certificates by number or student name">
                         </div>
                     </div>
                     <div class="table-responsive">
@@ -826,14 +822,14 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr><td>1</td><td>John Doe</td><td>Graphic Design Masterclass</td><td>NC-CERT-0101</td><td>2026-09-25</td><td><button class="btn-sm btn-green" onclick="showToast('Viewing cert...', 'success')">View</button> <button class="btn-sm btn-primary" onclick="showToast('Downloading PDF...', 'info')">Download</button> <button class="btn-sm btn-red" onclick="showToast('Certificate revoked', 'error')">Revoke</button></td></tr>
-                                <tr><td>2</td><td>Betty Wanjiku</td><td>Photography for Beginners</td><td>NC-CERT-0102</td><td>2026-09-24</td><td><button class="btn-sm btn-green">View</button> <button class="btn-sm btn-primary">Download</button> <button class="btn-sm btn-red">Revoke</button></td></tr>
-                                <tr><td>3</td><td>Caleb Ochieng</td><td>Fullstack Web Dev</td><td>NC-CERT-0103</td><td>2026-09-20</td><td><button class="btn-sm btn-green">View</button> <button class="btn-sm btn-primary">Download</button> <button class="btn-sm btn-red">Revoke</button></td></tr>
-                                <tr><td>4</td><td>Lucy Nduta</td><td>Digital Marketing 101</td><td>NC-CERT-0104</td><td>2026-09-18</td><td><button class="btn-sm btn-green">View</button> <button class="btn-sm btn-primary">Download</button> <button class="btn-sm btn-red">Revoke</button></td></tr>
-                                <tr><td>5</td><td>Emma Mutua</td><td>Graphic Design Masterclass</td><td>NC-CERT-0105</td><td>2026-09-15</td><td><button class="btn-sm btn-green">View</button> <button class="btn-sm btn-primary">Download</button> <button class="btn-sm btn-red">Revoke</button></td></tr>
-                                <tr><td>6</td><td>David Kimani</td><td>Fullstack Web Dev</td><td>NC-CERT-0106</td><td>2026-09-10</td><td><button class="btn-sm btn-green">View</button> <button class="btn-sm btn-primary">Download</button> <button class="btn-sm btn-red">Revoke</button></td></tr>
-                                <tr><td>7</td><td>Sam Okoth</td><td>Photography for Beginners</td><td>NC-CERT-0107</td><td>2026-09-05</td><td><button class="btn-sm btn-green">View</button> <button class="btn-sm btn-primary">Download</button> <button class="btn-sm btn-red">Revoke</button></td></tr>
-                                <tr><td>8</td><td>Brian Mutiso</td><td>Digital Marketing 101</td><td>NC-CERT-0108</td><td>2026-09-01</td><td><button class="btn-sm btn-green">View</button> <button class="btn-sm btn-primary">Download</button> <button class="btn-sm btn-red">Revoke</button></td></tr>
+                                <tr><td>1</td><td>John Doe</td><td>Graphic Design Masterclass</td><td>NC-CERT-0101</td><td>2026-09-25</td><td><button class="btn-sm btn-green" type="button" data-cert-action="view">View</button> <button class="btn-sm btn-primary" type="button" data-cert-action="download">Download</button> <button class="btn-sm btn-red" type="button" data-cert-action="revoke">Revoke</button></td></tr>
+                                <tr><td>2</td><td>Betty Wanjiku</td><td>Photography for Beginners</td><td>NC-CERT-0102</td><td>2026-09-24</td><td><button class="btn-sm btn-green" type="button" data-cert-action="view">View</button> <button class="btn-sm btn-primary" type="button" data-cert-action="download">Download</button> <button class="btn-sm btn-red" type="button" data-cert-action="revoke">Revoke</button></td></tr>
+                                <tr><td>3</td><td>Caleb Ochieng</td><td>Fullstack Web Dev</td><td>NC-CERT-0103</td><td>2026-09-20</td><td><button class="btn-sm btn-green" type="button" data-cert-action="view">View</button> <button class="btn-sm btn-primary" type="button" data-cert-action="download">Download</button> <button class="btn-sm btn-red" type="button" data-cert-action="revoke">Revoke</button></td></tr>
+                                <tr><td>4</td><td>Lucy Nduta</td><td>Digital Marketing 101</td><td>NC-CERT-0104</td><td>2026-09-18</td><td><button class="btn-sm btn-green" type="button" data-cert-action="view">View</button> <button class="btn-sm btn-primary" type="button" data-cert-action="download">Download</button> <button class="btn-sm btn-red" type="button" data-cert-action="revoke">Revoke</button></td></tr>
+                                <tr><td>5</td><td>Emma Mutua</td><td>Graphic Design Masterclass</td><td>NC-CERT-0105</td><td>2026-09-15</td><td><button class="btn-sm btn-green" type="button" data-cert-action="view">View</button> <button class="btn-sm btn-primary" type="button" data-cert-action="download">Download</button> <button class="btn-sm btn-red" type="button" data-cert-action="revoke">Revoke</button></td></tr>
+                                <tr><td>6</td><td>David Kimani</td><td>Fullstack Web Dev</td><td>NC-CERT-0106</td><td>2026-09-10</td><td><button class="btn-sm btn-green" type="button" data-cert-action="view">View</button> <button class="btn-sm btn-primary" type="button" data-cert-action="download">Download</button> <button class="btn-sm btn-red" type="button" data-cert-action="revoke">Revoke</button></td></tr>
+                                <tr><td>7</td><td>Sam Okoth</td><td>Photography for Beginners</td><td>NC-CERT-0107</td><td>2026-09-05</td><td><button class="btn-sm btn-green" type="button" data-cert-action="view">View</button> <button class="btn-sm btn-primary" type="button" data-cert-action="download">Download</button> <button class="btn-sm btn-red" type="button" data-cert-action="revoke">Revoke</button></td></tr>
+                                <tr><td>8</td><td>Brian Mutiso</td><td>Digital Marketing 101</td><td>NC-CERT-0108</td><td>2026-09-01</td><td><button class="btn-sm btn-green" type="button" data-cert-action="view">View</button> <button class="btn-sm btn-primary" type="button" data-cert-action="download">Download</button> <button class="btn-sm btn-red" type="button" data-cert-action="revoke">Revoke</button></td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -848,7 +844,7 @@
                 <div class="row-grid" style="grid-template-columns: 1fr 1fr;">
                     <div class="card">
                         <div class="card-header"><h3>Post New Announcement</h3></div>
-                        <form id="announcement-form" onsubmit="event.preventDefault(); showToast('Announcement posted successfully!', 'success'); this.reset();">
+                        <form id="announcement-form" onsubmit="event.preventDefault(); showToast('Announcements cannot be sent or saved from this browser demo.');">
                             <div class="form-group">
                                 <label>Title</label>
                                 <input type="text" required placeholder="e.g. System Maintenance Notice">
@@ -875,21 +871,21 @@
                                 <div><strong>Welcome to the new semester!</strong> <span class="badge role-admin" style="font-size:0.7rem;">All Users</span></div>
                                 <p style="font-size:0.9rem; color:var(--text-light); margin:0.5rem 0;">We are excited to kick off the new courses for this term...</p>
                                 <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
-                                    <button class="btn-sm btn-yellow">Edit</button><button class="btn-sm btn-red" onclick="showToast('Announcement deleted', 'error')">Delete</button>
+                                    <button class="btn-sm btn-yellow" type="button" data-demo-message="This is sample announcement text. Editing announcements is not available in this browser demo.">Edit</button><button class="btn-sm btn-red" type="button" data-demo-message="Sample announcements cannot be deleted from a connected service in this browser demo.">Delete</button>
                                 </div>
                             </div>
                             <div class="feed-item" style="flex-direction:column; align-items:flex-start;">
                                 <div><strong>Instructor Guidelines Update</strong> <span class="badge role-inst" style="font-size:0.7rem;">Instructors</span></div>
                                 <p style="font-size:0.9rem; color:var(--text-light); margin:0.5rem 0;">Please review the updated guidelines for course submissions...</p>
                                 <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
-                                    <button class="btn-sm btn-yellow">Edit</button><button class="btn-sm btn-red" onclick="showToast('Announcement deleted', 'error')">Delete</button>
+                                    <button class="btn-sm btn-yellow" type="button" data-demo-message="This is sample announcement text. Editing announcements is not available in this browser demo.">Edit</button><button class="btn-sm btn-red" type="button" data-demo-message="Sample announcements cannot be deleted from a connected service in this browser demo.">Delete</button>
                                 </div>
                             </div>
                             <div class="feed-item" style="flex-direction:column; align-items:flex-start;">
                                 <div><strong>Platform Maintenance</strong> <span class="badge role-admin" style="font-size:0.7rem;">All Users</span></div>
                                 <p style="font-size:0.9rem; color:var(--text-light); margin:0.5rem 0;">Scheduled downtime on Saturday at 2 AM EAT for 1 hour.</p>
                                 <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
-                                    <button class="btn-sm btn-yellow">Edit</button><button class="btn-sm btn-red" onclick="showToast('Announcement deleted', 'error')">Delete</button>
+                                    <button class="btn-sm btn-yellow" type="button" data-demo-message="This is sample announcement text. Editing announcements is not available in this browser demo.">Edit</button><button class="btn-sm btn-red" type="button" data-demo-message="Sample announcements cannot be deleted from a connected service in this browser demo.">Delete</button>
                                 </div>
                             </div>
                         </div>
@@ -902,8 +898,8 @@
                 <div class="dash-header">
                     <h2>Reports & Analytics</h2>
                     <div>
-                        <button class="btn-primary" style="background:#457b9d; margin-right: 0.5rem;" onclick="showToast('Downloading CSV...', 'success')"><i class="fas fa-file-csv"></i> Export CSV</button>
-                        <button class="btn-primary" style="background:#e63946;" onclick="showToast('Downloading PDF...', 'success')"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                        <button class="btn-primary" type="button" style="background:#457b9d; margin-right: 0.5rem;" onclick="exportSampleReportCsv()"><i class="fas fa-file-csv"></i> Export CSV</button>
+                        <button class="btn-primary" type="button" style="background:#e63946;" onclick="window.print()"><i class="fas fa-file-pdf"></i> Print Report</button>
                     </div>
                 </div>
                 <div class="report-charts">
@@ -974,7 +970,7 @@
                 <h3>Create/Edit Course</h3>
                 <span class="close-modal" onclick="this.closest('.modal').classList.remove('active')">&times;</span>
             </div>
-            <form onsubmit="event.preventDefault(); showToast('Course saved successfully!', 'success'); this.closest('.modal').classList.remove('active');">
+            <form onsubmit="event.preventDefault(); showToast('Course details are not saved or published in this browser demo.');">
                 <div class="form-group">
                     <label>Course Title</label>
                     <input type="text" required placeholder="Enter course title">
@@ -1005,7 +1001,7 @@
                 <h3>Manual Certificate Issuance</h3>
                 <span class="close-modal" onclick="this.closest('.modal').classList.remove('active')">&times;</span>
             </div>
-            <form onsubmit="event.preventDefault(); showToast('Certificate issued successfully!', 'success'); this.closest('.modal').classList.remove('active');">
+            <form onsubmit="event.preventDefault(); showToast('This browser demo cannot issue real certificates. No certificate record was created.');">
                 <div class="form-group">
                     <label>Student</label>
                     <select required>
@@ -1034,6 +1030,8 @@
     <div class="toast-container" id="toast-container"></div>
 
     <script src="js/main.js"></script>
+    <script src="js/demo-credentials.js"></script>
+    <script src="js/auth.js"></script>
     <script>
         // Set today's date in cert issue modal
         document.getElementById('cert-date').valueAsDate = new Date();
@@ -1100,7 +1098,12 @@
             if(type === 'error') icon = 'fa-exclamation-circle';
             if(type === 'warning' || type === 'info') icon = 'fa-info-circle';
 
-            toast.innerHTML = `<i class="fas ${icon}"></i> <span>${message}</span>`;
+            const iconElement = document.createElement('i');
+            iconElement.className = `fas ${icon}`;
+            iconElement.setAttribute('aria-hidden', 'true');
+            const text = document.createElement('span');
+            text.textContent = message;
+            toast.append(iconElement, text);
             container.appendChild(toast);
 
             setTimeout(() => {
@@ -1134,9 +1137,9 @@
             }
 
             if(action === 'approve') {
-                showToast(`${name} has been approved as an Instructor.`, 'success');
+                showToast(`${name}'s application was marked approved in this view only; no account was created.`, 'info');
             } else {
-                showToast(`${name}'s application was rejected.`, 'error');
+                showToast(`${name}'s application was marked rejected in this view only; no record was changed.`, 'info');
             }
         }
 
@@ -1146,19 +1149,19 @@
             const name = row.querySelector('.user-td span').innerText;
             
             if (action === 'delete') {
-                if(window.confirm(`Are you sure you want to delete ${name}? This action cannot be undone.`)) {
+                if(window.confirm(`Remove ${name} from this dashboard view? This will not affect a real account.`)) {
                     row.remove();
-                    showToast(`${name} has been deleted.`, 'error');
+                    showToast(`${name} was removed from this view only.`, 'info');
                 }
             } else if (action === 'suspend') {
-                if(window.confirm(`Suspend ${name}?`)) {
+                if(window.confirm(`Mark ${name} as suspended in this dashboard view? No real account will be changed.`)) {
                     btn.outerHTML = `<button class="btn-sm btn-green" onclick="actionUser('unsuspend', this)">Unsuspend</button>`;
                     const statusBadge = row.querySelector('.status-active');
                     if(statusBadge) {
                         statusBadge.className = 'badge status-susp';
                         statusBadge.innerText = 'Suspended';
                     }
-                    showToast(`${name} has been suspended.`, 'warning');
+                    showToast(`${name} was marked suspended in this view only.`, 'info');
                 }
             } else if (action === 'unsuspend') {
                 btn.outerHTML = `<button class="btn-sm btn-yellow" onclick="actionUser('suspend', this)">Suspend</button>`;
@@ -1167,14 +1170,144 @@
                     statusBadge.className = 'badge status-active';
                     statusBadge.innerText = 'Active';
                 }
-                showToast(`${name} account restored.`, 'success');
+                showToast(`${name} was marked active in this view only.`, 'info');
             }
         }
         
+        function downloadTextFile(filename, contents, type = 'text/plain;charset=utf-8') {
+            const file = new Blob([contents], { type });
+            const url = URL.createObjectURL(file);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function exportTableCsv(selector, filename) {
+            const table = document.querySelector(selector);
+            if (!table) {
+                showToast('No sample data is available to export.', 'error');
+                return;
+            }
+            const rows = Array.from(table.querySelectorAll('tr')).map(row =>
+                Array.from(row.querySelectorAll('th, td')).map(cell =>
+                    `"${cell.textContent.trim().replace(/"/g, '""')}"`
+                ).join(',')
+            );
+            downloadTextFile(filename, rows.join('\r\n'), 'text/csv;charset=utf-8');
+            showToast('Sample table downloaded as a CSV file.', 'info');
+        }
+
+        function exportSampleReportCsv() {
+            const report = document.getElementById('panel-reports');
+            const cards = Array.from(report.querySelectorAll('.card'));
+            const completionCard = cards.find(card =>
+                card.querySelector('.card-header h3')?.textContent.trim() === 'Course Completion Rate'
+            );
+            const courseCard = cards.find(card =>
+                card.querySelector('.card-header h3')?.textContent.trim() === 'Top Courses by Enrollment'
+            );
+            const rows = [
+                ['Metric', 'Course', 'Value'],
+                ['Course completion rate', 'All courses', completionCard?.querySelector('.percentage')?.textContent.trim() || 'Not available']
+            ];
+            Array.from(courseCard?.querySelectorAll('.css-chart-box > div') || []).forEach(entry => {
+                const values = entry.querySelector('div');
+                const [course, enrollment] = Array.from(values?.querySelectorAll('span') || [])
+                    .map(value => value.textContent.trim());
+                if (course && enrollment) rows.push(['Enrollments', course, enrollment]);
+            });
+            const csv = rows.map(row =>
+                row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(',')
+            ).join('\r\n');
+            downloadTextFile('sample-report.csv', csv, 'text/csv;charset=utf-8');
+            showToast('Sample report metrics downloaded as a CSV file.', 'info');
+        }
+
+        const userSearch = document.getElementById('user-search');
+        const userRoleFilter = document.getElementById('user-role-filter');
+        const userStatusFilter = document.getElementById('user-status-filter');
+        function filterUsers() {
+            const query = userSearch.value.trim().toLowerCase();
+            const role = userRoleFilter.value;
+            const status = userStatusFilter.value;
+            document.querySelectorAll('#user-table-body tr').forEach(row => {
+                const matchesQuery = row.cells[1].textContent.toLowerCase().includes(query) ||
+                    row.cells[2].textContent.toLowerCase().includes(query);
+                const matchesRole = !role || row.cells[3].textContent.trim().toLowerCase() === role;
+                const matchesStatus = !status || row.cells[4].textContent.trim().toLowerCase() === status;
+                row.hidden = !(matchesQuery && matchesRole && matchesStatus);
+            });
+        }
+        userSearch.addEventListener('input', filterUsers);
+        userRoleFilter.addEventListener('change', filterUsers);
+        userStatusFilter.addEventListener('change', filterUsers);
+
+        const certificateSearch = document.getElementById('certificate-search');
+        certificateSearch.addEventListener('input', () => {
+            const query = certificateSearch.value.trim().toLowerCase();
+            document.querySelectorAll('#panel-certificates tbody tr').forEach(row => {
+                row.hidden = !row.cells[1].textContent.toLowerCase().includes(query) &&
+                    !row.cells[3].textContent.toLowerCase().includes(query);
+            });
+        });
+
+        document.querySelectorAll('[data-admin-archive-course]').forEach(button => {
+            button.addEventListener('click', () => {
+                const row = button.closest('tr');
+                const badge = row.querySelector('.badge');
+                const archived = button.textContent.trim() === 'Archive';
+                row.dataset.originalStatus = row.dataset.originalStatus || badge.textContent.trim();
+                badge.textContent = archived ? 'Archived in demo' : row.dataset.originalStatus;
+                badge.classList.toggle('status-susp', archived || row.dataset.originalStatus === 'Draft');
+                badge.classList.toggle('status-active', !archived && row.dataset.originalStatus !== 'Draft');
+                button.textContent = archived ? 'Restore' : 'Archive';
+                showToast(`Sample course ${archived ? 'archived' : 'restored'} in this view.`);
+            });
+        });
+
+        document.querySelectorAll('[data-admin-delete-course]').forEach(button => {
+            button.addEventListener('click', () => {
+                const row = button.closest('tr');
+                const courseName = row.querySelector('td strong').textContent;
+                if (!confirm(`Remove ${courseName} from this dashboard view? This will not change server data.`)) return;
+                row.remove();
+                showToast('Sample course removed from this view.');
+            });
+        });
+
+        document.querySelectorAll('[data-cert-action]').forEach(button => {
+            button.addEventListener('click', () => {
+                const row = button.closest('tr');
+                const student = row.cells[1].textContent.trim();
+                const course = row.cells[2].textContent.trim();
+                const certificateId = row.cells[3].textContent.trim();
+                const issuedDate = row.cells[4].textContent.trim();
+                if (button.dataset.certAction === 'view') {
+                    showToast(`${certificateId} is sample certificate data for ${student}.`, 'info');
+                } else if (button.dataset.certAction === 'download') {
+                    downloadTextFile(`${certificateId}.txt`, `Certificate record ${certificateId}\nStudent: ${student}\nCourse: ${course}\nIssued: ${issuedDate}\n\nSample data only; this is not a real certificate.`);
+                    showToast('Sample certificate details downloaded as a text file.', 'info');
+                } else if (button.dataset.certAction === 'revoke') {
+                    if (!confirm(`Mark sample certificate ${certificateId} as revoked in this view?`)) return;
+                    button.textContent = 'Revoked in demo';
+                    button.disabled = true;
+                    row.style.opacity = '0.6';
+                    showToast('Sample certificate marked revoked in this view only.', 'warning');
+                }
+            });
+        });
+
         // Logout
         document.getElementById('logout-btn').addEventListener('click', (e) => {
             e.preventDefault();
             if(confirm('Are you sure you want to log out?')) {
+                try {
+                    localStorage.removeItem('nature-club-lms-session');
+                } catch (error) {
+                    console.error('Unable to clear the sign-in session from this browser.', error);
+                }
                 showToast('Logging out...', 'info');
                 setTimeout(() => { window.location.href = 'index.html'; }, 1000);
             }

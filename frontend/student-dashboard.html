@@ -117,6 +117,17 @@
         #page-loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 9999; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s; }
         .spinner { width: 50px; height: 50px; border: 4px solid #f3f3f3; border-top: 4px solid #2d6a4f; border-radius: 50%; animation: spin 1s linear infinite; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @media print {
+            body.print-certificate * { visibility: hidden !important; }
+            body.print-certificate [data-print-certificate],
+            body.print-certificate [data-print-certificate] * { visibility: visible !important; }
+            body.print-certificate [data-print-certificate] {
+                position: fixed;
+                inset: 20px;
+                width: auto;
+                box-shadow: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -136,7 +147,7 @@
             <a href="courses.html">Courses</a>
             <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
-            <a href="profile.html" class="btn-success" style="padding: 8px 16px; border-radius: 20px; color: white;">JK</a>
+            <a href="profile.html" class="btn-success" data-session-initials style="padding: 8px 16px; border-radius: 20px; color: white;">JK</a>
         </div>
     </nav>
 
@@ -145,8 +156,8 @@
         <!-- Sidebar -->
         <aside class="sidebar">
             <div class="sidebar-user">
-                <div class="initials">JK</div>
-                <h3 class="name">John Kamau</h3>
+                <div class="initials" data-session-initials>JK</div>
+                <h3 class="name" data-session-name>John Kamau</h3>
                 <span class="role">🌿 Student</span>
             </div>
             
@@ -166,7 +177,7 @@
             <ul class="sidebar-nav">
                 <li><a href="profile.html" class="sidebar-link"><i class="fas fa-user"></i> Profile</a></li>
                 <li><a href="courses.html" class="sidebar-link"><i class="fas fa-search"></i> Browse Courses</a></li>
-                <li><a href="index.html" class="sidebar-link danger"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                <li><a href="index.html" class="sidebar-link danger" data-auth-logout><i class="fas fa-sign-out-alt"></i> Logout</a></li>
             </ul>
         </aside>
 
@@ -176,7 +187,7 @@
             <!-- Panel 1: Overview -->
             <div id="panel-overview" class="dash-panel active">
                 <div class="dash-header">
-                    <h2>Welcome back, John! 👋</h2>
+                    <h2>Welcome back, <span data-session-name>John</span>! 👋</h2>
                     <p>Here is your learning summary for today.</p>
                 </div>
                 
@@ -232,7 +243,7 @@
                     <div class="card">
                         <div class="card-header">
                             <h3>Recent Courses</h3>
-                            <a href="#" onclick="switchPanel('courses')" style="color: #2d6a4f; text-decoration: none; font-size: 14px; font-weight: 600;">View All</a>
+                            <a href="#panel-courses" onclick="switchPanel('courses'); return false;" style="color: #2d6a4f; text-decoration: none; font-size: 14px; font-weight: 600;">View All</a>
                         </div>
                         <div class="course-list">
                             <div class="course-item">
@@ -245,7 +256,7 @@
                                     </div>
                                     <span class="progress-text">67% Complete</span>
                                 </div>
-                                <a href="course-detail.html" class="btn-sm btn-success">Continue</a>
+                                <a href="course-detail.html?course=graphic-design-pro" class="btn-sm btn-success">Continue</a>
                             </div>
                             <div class="course-item">
                                 <img loading="lazy" decoding="async" src="static/images/pics/web development.jpg" alt="Web Development" class="course-thumb" onerror="this.src='https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=100&q=80'">
@@ -257,7 +268,7 @@
                                     </div>
                                     <span class="progress-text">33% Complete</span>
                                 </div>
-                                <a href="course-detail.html" class="btn-sm btn-success">Continue</a>
+                                <a href="course-detail.html?course=web-development-bootcamp" class="btn-sm btn-success">Continue</a>
                             </div>
                             <div class="course-item">
                                 <img loading="lazy" decoding="async" src="static/images/pics/online marketing.jpg" alt="Online Marketing" class="course-thumb" onerror="this.src='https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=100&q=80'">
@@ -269,7 +280,7 @@
                                     </div>
                                     <span class="progress-text">0% Complete</span>
                                 </div>
-                                <a href="course-detail.html" class="btn-sm btn-success">Continue</a>
+                                <a href="course-detail.html?course=online-marketing" class="btn-sm btn-success">Continue</a>
                             </div>
                         </div>
                     </div>
@@ -296,7 +307,7 @@
                             </li>
                         </ul>
                         <div style="margin-top: 15px; text-align: center;">
-                            <a href="#" onclick="switchPanel('assignments')" style="color: #2d6a4f; text-decoration: none; font-size: 14px; font-weight: 600;">View All Assignments</a>
+                            <a href="#panel-assignments" onclick="switchPanel('assignments'); return false;" style="color: #2d6a4f; text-decoration: none; font-size: 14px; font-weight: 600;">View All Assignments</a>
                         </div>
                     </div>
                 </div>
@@ -323,8 +334,8 @@
                                 <span class="progress-text">67% Complete</span>
                             </div>
                             <div style="display: flex; flex-direction: column; gap: 10px;">
-                                <a href="course-detail.html" class="btn-sm btn-success" style="text-align: center;">Continue Learning</a>
-                                <button class="btn-sm" style="background: transparent; border: 1px solid #cbd5e1; color: #475569;">Mark Complete</button>
+                                <a href="course-detail.html?course=graphic-design-pro" class="btn-sm btn-success" style="text-align: center;">Continue Learning</a>
+                                <button class="btn-sm" type="button" data-mark-course-complete="graphic-design-pro" style="background: transparent; border: 1px solid #cbd5e1; color: #475569;">Mark Complete</button>
                             </div>
                         </div>
                         
@@ -339,8 +350,8 @@
                                 <span class="progress-text">33% Complete</span>
                             </div>
                             <div style="display: flex; flex-direction: column; gap: 10px;">
-                                <a href="course-detail.html" class="btn-sm btn-success" style="text-align: center;">Continue Learning</a>
-                                <button class="btn-sm" style="background: transparent; border: 1px solid #cbd5e1; color: #475569;">Mark Complete</button>
+                                <a href="course-detail.html?course=web-development-bootcamp" class="btn-sm btn-success" style="text-align: center;">Continue Learning</a>
+                                <button class="btn-sm" type="button" data-mark-course-complete="web-development-bootcamp" style="background: transparent; border: 1px solid #cbd5e1; color: #475569;">Mark Complete</button>
                             </div>
                         </div>
                         
@@ -355,7 +366,7 @@
                                 <span class="progress-text">0% Complete</span>
                             </div>
                             <div style="display: flex; flex-direction: column; gap: 10px;">
-                                <a href="course-detail.html" class="btn-sm btn-success" style="text-align: center;">Start Learning</a>
+                                <a href="course-detail.html?course=online-marketing" class="btn-sm btn-success" style="text-align: center;">Start Learning</a>
                             </div>
                         </div>
                     </div>
@@ -390,7 +401,7 @@
                                     <td><strong>Design a Logo</strong></td>
                                     <td>Graphic Design Pro</td>
                                     <td>In 3 days</td>
-                                    <td><span class="badge badge-yellow">Pending</span></td>
+                                    <td><span class="badge badge-yellow" id="assignment-status-1">Pending</span></td>
                                     <td><button class="btn-sm btn-success" onclick="toggleSubmitForm('submit-form-1')">Submit</button></td>
                                 </tr>
                                 <tr id="submit-form-1" style="display: none; border-bottom: none;">
@@ -403,9 +414,9 @@
                                             </div>
                                             <div class="form-group">
                                                 <label>Upload File</label>
-                                                <input type="file" class="form-control" style="background: white;">
+                                                <input type="file" class="form-control" style="background: white;" required>
                                             </div>
-                                            <button class="btn-sm btn-success" onclick="alert('Assignment submitted!'); toggleSubmitForm('submit-form-1')">Upload Submission</button>
+                                            <button class="btn-sm btn-success" type="button" data-submit-assignment="1">Upload Submission</button>
                                         </div>
                                     </td>
                                 </tr>
@@ -414,7 +425,7 @@
                                     <td><strong>Marketing Plan</strong></td>
                                     <td>Online Marketing</td>
                                     <td>In 5 days</td>
-                                    <td><span class="badge badge-yellow">Pending</span></td>
+                                    <td><span class="badge badge-yellow" id="assignment-status-2">Pending</span></td>
                                     <td><button class="btn-sm btn-success" onclick="toggleSubmitForm('submit-form-2')">Submit</button></td>
                                 </tr>
                                 <tr id="submit-form-2" style="display: none; border-bottom: none;">
@@ -427,9 +438,9 @@
                                             </div>
                                             <div class="form-group">
                                                 <label>Upload File</label>
-                                                <input type="file" class="form-control" style="background: white;">
+                                                <input type="file" class="form-control" style="background: white;" required>
                                             </div>
-                                            <button class="btn-sm btn-success" onclick="alert('Assignment submitted!'); toggleSubmitForm('submit-form-2')">Upload Submission</button>
+                                            <button class="btn-sm btn-success" type="button" data-submit-assignment="2">Upload Submission</button>
                                         </div>
                                     </td>
                                 </tr>
@@ -439,7 +450,7 @@
                                     <td>Graphic Design Pro</td>
                                     <td>Completed</td>
                                     <td><span class="badge badge-green">Submitted - 85/100</span></td>
-                                    <td><button class="btn-sm" style="background: #e2e8f0; color: #475569;">View</button></td>
+                                    <td><button class="btn-sm" type="button" data-view-assignment="Typography Exercise" style="background: #e2e8f0; color: #475569;">View</button></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -455,20 +466,21 @@
                 </div>
                 
                 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px;">
-                    <div class="cert-card">
+                    <div class="cert-card" data-print-certificate>
                         <i class="fas fa-award" style="font-size: 40px; color: #fef08a; margin-bottom: 10px;"></i>
                         <h3>Web Design Essentials</h3>
                         <p>Issued: Jan 15 2024 &nbsp;&bull;&nbsp; Ref: KARU-2024-001</p>
+                        <p>This sample certificate is for demonstration only and is not a valid credential.</p>
                         <div class="cert-actions">
-                            <button class="btn-white"><i class="fas fa-file-pdf"></i> Download PDF</button>
-                            <button class="btn-outline-white"><i class="fas fa-check-circle"></i> Verify</button>
+                            <button class="btn-white" type="button" data-print-cert><i class="fas fa-file-pdf"></i> Save as PDF</button>
+                            <a class="btn-outline-white" href="verify-certificate.html"><i class="fas fa-check-circle"></i> Verify</a>
                         </div>
                     </div>
                     
                     <div class="card" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 2px dashed #cbd5e1; background: #f8fafc; margin-bottom: 0;">
                         <i class="fas fa-certificate" style="font-size: 40px; color: #cbd5e1; margin-bottom: 15px;"></i>
                         <h4 style="margin: 0 0 10px; color: #64748b;">Complete a course to earn your certificate</h4>
-                        <a href="#" onclick="switchPanel('courses')" class="btn-sm btn-success" style="margin-top: 10px;">Go to Courses</a>
+                        <a href="#panel-courses" onclick="switchPanel('courses'); return false;" class="btn-sm btn-success" style="margin-top: 10px;">Go to Courses</a>
                     </div>
                 </div>
             </div>
@@ -488,7 +500,7 @@
                             <h4 style="margin: 0 0 5px; font-size: 18px;">Graphic Design Q&A Session</h4>
                             <p style="margin: 0; color: #64748b; font-size: 14px;"><i class="fas fa-user-circle"></i> Star Wanjiru &nbsp;&bull;&nbsp; <i class="far fa-calendar-alt"></i> Today, 2:00 PM</p>
                         </div>
-                        <a href="https://meet.google.com" target="_blank" class="btn-sm btn-success"><i class="fas fa-video"></i> Join Class</a>
+                        <a href="contact.html" class="btn-sm btn-success"><i class="fas fa-video"></i> Request meeting link</a>
                     </div>
                     
                     <div class="card" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0;">
@@ -497,7 +509,7 @@
                             <h4 style="margin: 0 0 5px; font-size: 18px;">Web Dev Portfolio Review</h4>
                             <p style="margin: 0; color: #64748b; font-size: 14px;"><i class="fas fa-user-circle"></i> Ken Mwangi &nbsp;&bull;&nbsp; <i class="far fa-calendar-alt"></i> Tomorrow, 10:00 AM</p>
                         </div>
-                        <a href="https://meet.google.com" target="_blank" class="btn-sm btn-success"><i class="fas fa-video"></i> Join Class</a>
+                        <a href="contact.html" class="btn-sm btn-success"><i class="fas fa-video"></i> Request meeting link</a>
                     </div>
                 </div>
                 
@@ -508,7 +520,7 @@
                             <h4 style="margin: 0 0 5px; font-size: 18px; color: #64748b;">Introduction to SEO</h4>
                             <p style="margin: 0; color: #94a3b8; font-size: 14px;"><i class="fas fa-user-circle"></i> Kennedy Mwangi &nbsp;&bull;&nbsp; <i class="far fa-calendar-alt"></i> Last Monday</p>
                         </div>
-                        <button class="btn-sm" style="background: transparent; border: 1px solid #cbd5e1; color: #64748b;"><i class="fas fa-play-circle"></i> Watch Recording</button>
+                        <a class="btn-sm" href="https://www.youtube.com/results?search_query=Introduction+to+SEO+lesson" target="_blank" rel="noopener noreferrer" style="background: transparent; border: 1px solid #cbd5e1; color: #64748b;"><i class="fas fa-play-circle"></i> Find a related video</a>
                     </div>
                 </div>
             </div>
@@ -520,7 +532,7 @@
                         <h2>Notifications</h2>
                         <p style="margin-bottom: 0;">Stay updated with your course activities.</p>
                     </div>
-                    <button class="btn-sm" style="background: #e2e8f0; color: #475569; border: none; cursor: pointer;">Mark all as read</button>
+                    <button class="btn-sm" type="button" data-mark-notifications-read style="background: #e2e8f0; color: #475569; border: none; cursor: pointer;">Mark all as read</button>
                 </div>
                 
                 <div class="card" style="padding: 0;">
@@ -573,7 +585,10 @@
     </div>
 
     <!-- Scripts -->
+    <script src="js/course-data.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/demo-credentials.js"></script>
+    <script src="js/auth.js"></script>
     <script>
         // Page Loader
         window.addEventListener('load', function() {
@@ -622,6 +637,81 @@
                 formRow.style.display = 'none';
             }
         }
+
+        document.querySelectorAll('[data-mark-course-complete]').forEach(button => {
+            button.addEventListener('click', () => {
+                const courseId = button.dataset.markCourseComplete;
+                const course = window.LMS_COURSES[courseId];
+                if (!course) {
+                    window.LMS.Toast.show('Course details could not be found.', 'error');
+                    return;
+                }
+                try {
+                    const completedTopics = course.topics.map((topic, index) => index);
+                    localStorage.setItem(`nature-club-course-progress:${courseId}`, JSON.stringify(completedTopics));
+                    button.textContent = 'Course Completed';
+                    button.disabled = true;
+                    window.LMS.Toast.show('Course completion saved in this browser.');
+                } catch (error) {
+                    console.error('Unable to save course completion.', error);
+                    window.LMS.Toast.show('Course completion could not be saved in this browser.', 'error');
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-submit-assignment]').forEach(button => {
+            button.addEventListener('click', () => {
+                const assignmentId = button.dataset.submitAssignment;
+                const row = document.getElementById(`submit-form-${assignmentId}`);
+                const file = row.querySelector('input[type="file"]').files[0];
+                if (!file) {
+                    window.LMS.Toast.show('Choose a file before submitting.', 'warning');
+                    return;
+                }
+                const submission = {
+                    title: row.querySelector('h4').textContent.replace('Submit: ', ''),
+                    notes: row.querySelector('textarea').value.trim(),
+                    fileName: file.name,
+                    submittedAt: new Date().toISOString()
+                };
+                try {
+                    localStorage.setItem(`nature-club-dashboard-assignment:${assignmentId}`, JSON.stringify(submission));
+                    document.getElementById(`assignment-status-${assignmentId}`).textContent = 'Submitted in demo';
+                    button.disabled = true;
+                    button.textContent = 'Submission Recorded';
+                    toggleSubmitForm(row.id);
+                    window.LMS.Toast.show('Submission details are saved in this browser only; they were not sent to an instructor.');
+                } catch (error) {
+                    console.error('Unable to save assignment details.', error);
+                    window.LMS.Toast.show('Submission details could not be saved in this browser.', 'error');
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-view-assignment]').forEach(button => {
+            button.addEventListener('click', () => {
+                window.LMS.Toast.show(`${button.dataset.viewAssignment}: sample score 85/100. Instructor comments are not available in this demo.`, 'info');
+            });
+        });
+
+        document.querySelectorAll('[data-print-cert]').forEach(button => {
+            button.addEventListener('click', () => {
+                document.body.classList.add('print-certificate');
+                window.addEventListener('afterprint', () => document.body.classList.remove('print-certificate'), { once: true });
+                window.print();
+            });
+        });
+
+        const markNotificationsRead = document.querySelector('[data-mark-notifications-read]');
+        markNotificationsRead.addEventListener('click', () => {
+            document.querySelectorAll('#panel-notifications .mini-list > li').forEach(item => {
+                item.style.backgroundColor = 'transparent';
+                item.dataset.read = 'true';
+            });
+            markNotificationsRead.textContent = 'All notifications read';
+            markNotificationsRead.disabled = true;
+            window.LMS.Toast.show('All notifications are marked as read for this visit.');
+        });
     </script>
 </body>
 </html>

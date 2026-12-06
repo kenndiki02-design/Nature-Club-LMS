@@ -334,6 +334,7 @@
         <!-- Right: Form -->
         <div class="contact-form-wrapper">
             <h2>Get In Touch</h2>
+            <p>This browser demo cannot send messages. Email <a href="mailto:info@karunature.co.ke">info@karunature.co.ke</a> to contact the Nature Club.</p>
             <form id="contactForm">
                 <div class="form-group">
                     <label for="name">Your Name</label>
@@ -359,15 +360,15 @@
     <!-- Bottom Links -->
     <div class="bottom-links">
         <div class="faq-links">
-            <a href="#">FAQ</a>
-            <a href="#">Support Center</a>
-            <a href="#">Terms & Conditions</a>
+            <a href="index.html#faq">Frequently asked questions</a>
+            <a href="#contactForm">Contact support</a>
+            <a href="policies.html#terms">Terms of demo use</a>
         </div>
         <div class="social-links">
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fab fa-twitter"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="contact.html" aria-label="Contact us for our social media links"><i class="fab fa-facebook-f"></i></a>
+            <a href="contact.html" aria-label="Contact us for our social media links"><i class="fab fa-twitter"></i></a>
+            <a href="contact.html" aria-label="Contact us for our social media links"><i class="fab fa-instagram"></i></a>
+            <a href="contact.html" aria-label="Contact us for our social media links"><i class="fab fa-linkedin-in"></i></a>
         </div>
     </div>
 
@@ -385,16 +386,10 @@
     <script>
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            
-            // Simple validation check (HTML5 'required' handles most)
             if (this.checkValidity()) {
                 const toast = document.getElementById('toast');
+                toast.textContent = 'This demo cannot send the message. Please use the email address shown above.';
                 toast.classList.add('show');
-                
-                // Clear form
-                this.reset();
-                
-                // Hide toast after 3 seconds
                 setTimeout(() => {
                     toast.classList.remove('show');
                 }, 3000);

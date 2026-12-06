@@ -9,12 +9,15 @@ frontend/
 ├── css/
 │   └── style.css           ← Master stylesheet (all theme tokens, components, utilities)
 ├── js/
-│   └── main.js             ← Shared JavaScript (dark mode, navbar, tabs, modals, toasts, etc.)
+│   ├── main.js             ← Shared JavaScript (dark mode, navbar, tabs, modals, toasts, etc.)
+│   ├── auth.js             ← Browser-only demo accounts, sessions, and dashboard role checks
+│   ├── course-data.js      ← Course descriptions, topics, notes, and assignments
+│   └── demo-credentials.js ← Public demo sign-in accounts
 ├── index.html              ← Homepage (hero, courses, stats, testimonials, FAQ, contact)
 ├── login.html              ← Login page
 ├── register.html           ← Registration page (Student / Instructor role)
 ├── courses.html            ← Courses listing with filters & search
-├── course-detail.html      ← Course learning page (lessons, video, tabs, discussion)
+├── course-detail.html      ← Course learning page (topics, notes, YouTube searches, tabs)
 ├── student-dashboard.html  ← Student dashboard (overview, courses, assignments, certs)
 ├── instructor-dashboard.html ← Instructor dashboard (create courses, grade, students)
 ├── admin-dashboard.html    ← Admin dashboard (user mgmt, approvals, reports)
@@ -23,6 +26,7 @@ frontend/
 ├── contact.html            ← Contact form page
 ├── testimonials.html       ← Student testimonials
 ├── verify-certificate.html ← Certificate verification tool
+├── policies.html           ← Browser demo privacy and use notes
 └── profile.html            ← User profile settings
 ```
 
@@ -76,6 +80,8 @@ All images are loaded from: `static/images/pics/`
 -  **Course Filter** — real-time filter by category, difficulty + search
 -  **FAQ Accordion** — smooth open/close
 -  **Dashboard Panels** — sidebar nav switching panels
+-  **Role-based Demo Sign-in** — separate student, instructor, and admin demo dashboards
+-  **Course Learning Content** — seven courses with topic notes, assignments, and YouTube search links
 
 ##  Navigation Map
 
@@ -96,18 +102,19 @@ index.html
   └── admin-dashboard.html
 ```
 
-##  Backend Integration
+##  Demo Sign-in and Data
 
-All forms currently show demo toasts. To connect to your backend:
-1. Replace form `action=""` with your API endpoint URLs
-2. Replace `fetch()`/`XMLHttpRequest` calls where toast demos exist
-3. Populate data (courses, users, etc.) dynamically via template engine or JS fetch
+The login page lists public demo credentials for student, instructor, and admin roles. Registration creates a local demo account and routes it to the selected role's dashboard. Dashboard pages check the saved role before displaying protected content.
+
+This is a static frontend demonstration, not production authentication. Account records and passwords are stored in browser local storage and can be inspected or changed by the browser user. Course progress, profile settings, and assignment details are also local to that browser. Assignment files and contact forms are not sent to instructors or the Nature Club.
+
+For production use, connect authentication, authorization, course data, file uploads, forms, and certificate operations to a secure backend. Never use the demo accounts or browser-stored passwords for real users.
 
 ## Deploying on Vercel
 
 This is a static HTML/CSS/JavaScript frontend and does not require a build step. Import the repository into Vercel with the repository root as the project root; `vercel.json` publishes the `frontend/` directory. The site entry point is `index.html`.
 
-The forms and login screens are frontend demos. Deploying this site does not provide backend authentication, persistent data, or form submission services.
+Deploying this site does not provide backend authentication, cross-device data persistence, file uploads, or form submission services. The `policies.html` page explains the demo's browser-storage and sample-content limitations.
 
 ---
 

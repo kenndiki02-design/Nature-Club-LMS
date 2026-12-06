@@ -1469,3 +1469,58 @@ body > header.site-navbar a:focus-visible,
     transition-duration: .01ms;
   }
 }
+
+html[data-theme="dark"] body {
+  background-color: #0e1a12 !important;
+  color: #e4f0e8;
+}
+
+html[data-theme="dark"] body section:not(.page-hero):not(.hero):not(.hero-section):not(.stats-strip),
+html[data-theme="dark"] body :is(.auth-section, .dashboard-wrap, .dashboard-main, .dash-main, .dash-panel, .main-content, .lesson-sidebar, .course-detail-wrap, .course-summary, .lesson-notes, .submission-form, .filter-section, .filter-bar, .filter-dropdowns, .settings-card, .tabs-content, .tab-pane, .tab-content, .tabs-container, .tab-nav, .form-container, .table-container, .chat-box, .chat-input-area, .resource-item, .review-card, .live-class-card, .demo-login-note, [class~="card"], [class$="-card"]) {
+  background-color: #172419 !important;
+  border-color: #253d2e !important;
+  color: #e4f0e8 !important;
+}
+
+html[data-theme="dark"] body :is(h1, h2, h3, h4, h5, h6, p, li, label, small, td, th) {
+  color: #e4f0e8 !important;
+}
+
+html[data-theme="dark"] body :is(span:not(.badge):not(.course-category):not(.role):not(.nav-badge), .text-muted, .breadcrumb) {
+  color: #b7cdbb !important;
+}
+
+html[data-theme="dark"] body a:not([class*="btn"]):not(.nav-link):not(.mobile-link):not(.nav-brand) {
+  color: #b7e4c7 !important;
+}
+
+html[data-theme="dark"] body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  background-color: #0e1a12 !important;
+  border-color: #385342 !important;
+  color: #e4f0e8 !important;
+}
+
+html[data-theme="dark"] body :is(input, textarea, select)::placeholder {
+  color: #8aaa92 !important;
+}
+
+html[data-theme="dark"] body :is(table, thead, th) {
+  background-color: #172419 !important;
+  border-color: #253d2e !important;
+}
+
+html[data-theme="dark"] body footer {
+  background-color: #0f2a1e !important;
+  border-color: #253d2e !important;
+  color: #e4f0e8 !important;
+}
+
+html[data-theme="dark"] body :is(.page-loader, #page-loader, #loader) {
+  background-color: #0e1a12 !important;
+}
+
+html[data-theme="dark"] body :is(.modal, .modal-content, .modal-dialog) {
+  background-color: #172419 !important;
+  border-color: #253d2e !important;
+  color: #e4f0e8 !important;
+}
